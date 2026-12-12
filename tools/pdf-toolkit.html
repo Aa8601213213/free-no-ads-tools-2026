@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纯本地零上传 PDF 合并 / 拆分 / 图片转 PDF 工具 | Free Offline PDF Toolkit</title>
+<meta name="description" content="100% 浏览器本地运行的免费 PDF 工具箱：支持多份 PDF 合并、按页码拆分提取、多张 JPG/PNG/WebP 图片合成 PDF。全程零上传、无水印、无页数限制，彻底保护合同与简历隐私。">
+<meta name="keywords" content="免费PDF合并,PDF拆分工具,图片转PDF,纯本地PDF工具,零上传PDF,free offline pdf merge split,image to pdf local browser">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aa8601213213.github.io/free-no-ads-tools-2026/tools/pdf-toolkit.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="纯本地零上传 PDF 合并 / 拆分 / 图片转 PDF 工具">
+<meta property="og:description" content="不上传服务器、不收会员费、不加水印！在浏览器本地 1 秒合并 PDF、提取指定页、图片转高清 PDF。">
+<meta property="og:url" content="https://aa8601213213.github.io/free-no-ads-tools-2026/tools/pdf-toolkit.html">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Offline Zero-Upload PDF Toolkit (Merge, Split, Image to PDF)",
+  "url": "https://aa8601213213.github.io/free-no-ads-tools-2026/tools/pdf-toolkit.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "100% browser-local PDF merge, split, and image-to-PDF converter with zero server uploads and zero watermarks."
+}
+</script>
+<style>
+:root {
+  --bg: #0b101b;
+  --surface: #131b2c;
+  --surface2: #19243a;
+  --line: #253452;
+  --txt: #e9effa;
+  --dim: #95a7c4;
+  --mint: #34d399;
+  --blue: #60a5fa;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--txt);
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+}
+a { color: var(--mint); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(11,16,27,.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.brand { font-weight: 700; color: var(--txt); font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.brand span { color: var(--mint); }
+.nav-links { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.nav-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--dim);
+  background: var(--surface);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nav-btn:hover, .nav-btn.active {
+  border-color: rgba(52,211,153,.55);
+  color: var(--mint);
+  background: rgba(52,211,153,.14);
+  text-decoration: none;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+.hero {
+  background: linear-gradient(135deg, rgba(52,211,153,.11), rgba(96,165,250,.08));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 22px;
+}
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mint);
+  background: rgba(52,211,153,.14);
+  border: 1px solid rgba(52,211,153,.35);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+h1 { margin: 0 0 8px; font-size: 25px; line-height: 1.3; }
+.sub { margin: 0; color: var(--dim); font-size: 14px; }
+.tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.tab-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab-btn.active {
+  background: rgba(52,211,153,.16);
+  color: var(--mint);
+  border-color: rgba(52,211,153,.5);
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  display: none;
+}
+.panel.active { display: block; }
+.dropzone {
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+  background: var(--surface2);
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.dropzone:hover, .dropzone.drag { border-color: var(--mint); background: rgba(52,211,153,.07); }
+.dropzone input { display: none; }
+.drop-icon { font-size: 34px; margin-bottom: 6px; }
+.file-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+}
+.file-item .meta { color: var(--dim); font-size: 12px; }
+.item-btns { display: flex; gap: 6px; }
+.mini-btn {
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--txt);
+  font-size: 12px;
+  cursor: pointer;
+}
+.mini-btn:hover { border-color: var(--mint); color: var(--mint); }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-top: 16px; }
+.field { flex: 1 1 200px; }
+.field label { display: block; font-size: 13px; color: var(--dim); margin-bottom: 6px; font-weight: 600; }
+.input, .select {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  color: var(--txt);
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.btn-primary {
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: none;
+  background: var(--mint);
+  color: #071318;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+.status-msg {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(96,165,250,.09);
+  border: 1px solid rgba(96,165,250,.3);
+  font-size: 13px;
+  color: var(--txt);
+  display: none;
+}
+.status-msg.show { display: block; }
+.status-msg.err { background: rgba(248,113,113,.1); border-color: rgba(248,113,113,.38); color: var(--red); }
+.cta-footer {
+  margin-top: 26px;
+  background: linear-gradient(135deg, rgba(52,211,153,.09), rgba(96,165,250,.08));
+  border: 1px solid rgba(52,211,153,.35);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.cta-footer h3 { margin: 0 0 4px; font-size: 16px; }
+.cta-footer p { margin: 0; color: var(--dim); font-size: 13px; }
+.cta-links { display: flex; gap: 10px; flex-wrap: wrap; }
+footer { margin-top: 24px; text-align: center; font-size: 13px; color: var(--dim); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../">🧰 <span>Free No-Ads Tools 2026</span></a>
+    <nav class="nav-links">
+      <a class="nav-btn" href="../" data-i18n="nav_home">🏠 返回主页</a>
+      <a class="nav-btn" href="../zh/" data-i18n="nav_zh">🇨🇳 中文专栏</a>
+      <a class="nav-btn" href="./screen-recorder.html" data-i18n="nav_rec">🎥 本地无水印录屏</a>
+      <button id="langToggle" class="nav-btn active" type="button">EN / 中文</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <span class="badge" data-i18n="badge">100% 纯前端本地处理 · 零上传 · 无水印 · 合同/简历绝对隐私</span>
+    <h1 data-i18n="title">纯本地 PDF 合并 / 拆分 / 图片转 PDF 工具箱</h1>
+    <p class="sub" data-i18n="subtitle">告别收费会员与云端泄密！所有 PDF 与图片均在你的浏览器内存中直接处理，支持多份 PDF 合并排序、按页码精准拆分、多张图片一键合成高清 PDF。</p>
+  </section>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="img2pdf" data-i18n="tab_img">🖼️ 图片转 PDF（纯离线）</button>
+    <button class="tab-btn" data-tab="merge" data-i18n="tab_merge">📎 PDF 合并</button>
+    <button class="tab-btn" data-tab="split" data-i18n="tab_split">✂️ PDF 拆分提取</button>
+  </div>
+
+  <!-- Tab 1: Image to PDF (100% zero-dependency pure JS) -->
+  <section id="panel-img2pdf" class="panel active">
+    <label class="dropzone" id="imgDrop">
+      <input id="imgInput" type="file" accept="image/*" multiple>
+      <div class="drop-icon">🖼️</div>
+      <div data-i18n="drop_img">点击或拖拽多张 JPG / PNG / WebP 图片到这里（支持排序）</div>
+    </label>
+    <div id="imgList" class="file-list"></div>
+    <div class="row">
+      <div class="field">
+        <label for="pageSizeSelect" data-i18n="lbl_pagesize">页面尺寸</label>
+        <select id="pageSizeSelect" class="select">
+          <option value="fit" data-i18n="opt_fit">自适应图片原始比例（无白边）</option>
+          <option value="a4">A4 竖版 (595 × 842 pt)</option>
+          <option value="a4l">A4 横版 (842 × 595 pt)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="imgQuality" data-i18n="lbl_quality">画质压缩 (0.6 - 0.95)</label>
+        <input id="imgQuality" class="input" type="number" min="0.5" max="1" step="0.05" value="0.88">
+      </div>
+      <button id="btnImgToPdf" class="btn-primary" type="button" disabled data-i18n="btn_img2pdf">⚡ 生成并下载 PDF</button>
+    </div>
+    <div id="imgStatus" class="status-msg"></div>
+  </section>
+
+  <!-- Tab 2: PDF Merge -->
+  <section id="panel-merge" class="panel">
+    <label class="dropzone" id="mergeDrop">
+      <input id="mergeInput" type="file" accept="application/pdf,.pdf" multiple>
+      <div class="drop-icon">📎</div>
+      <div data-i18n="drop_merge">点击或拖拽多份 PDF 文件到这里（可上下调整合并顺序）</div>
+    </label>
+    <div id="mergeList" class="file-list"></div>
+    <div class="row">
+      <button id="btnMergePdf" class="btn-primary" type="button" disabled data-i18n="btn_merge">📎 合并为一个 PDF 并下载</button>
+    </div>
+    <div id="mergeStatus" class="status-msg"></div>
+  </section>
+
+  <!-- Tab 3: PDF Split -->
+  <section id="panel-split" class="panel">
+    <label class="dropzone" id="splitDrop">
+      <input id="splitInput" type="file" accept="application/pdf,.pdf">
+      <div class="drop-icon">✂️</div>
+      <div data-i18n="drop_split">点击或拖拽 1 份 PDF 文件到这里进行按页提取</div>
+    </label>
+    <div id="splitInfo" class="file-list"></div>
+    <div class="row">
+      <div class="field">
+        <label for="pageRange" data-i18n="lbl_range">要提取的页码范围（例如：1-3, 5, 8-10）</label>
+        <input id="pageRange" class="input" type="text" placeholder="1-3, 5">
+      </div>
+      <button id="btnSplitPdf" class="btn-primary" type="button" disabled data-i18n="btn_split">✂️ 提取所选页面并下载</button>
+    </div>
+    <div id="splitStatus" class="status-msg"></div>
+  </section>
+
+  <section class="cta-footer">
+    <div>
+      <h3 data-i18n="cta_title">⭐ 觉得好用？收藏 Free No-Ads Tools 2026 主页！</h3>
+      <p data-i18n="cta_desc">免费获取更多 0 广告开源神器（PDF24、LocalSend、OBS、Everything）与 5 款纯本地免安装网页工具。</p>
+    </div>
+    <div class="cta-links">
+      <a class="nav-btn active" href="../" data-i18n="cta_home">🏠 访问完整神器导航主页 →</a>
+      <a class="nav-btn" href="https://github.com/Aa8601213213/free-no-ads-tools-2026" target="_blank" rel="noopener">⭐ GitHub Star</a>
+    </div>
+  </section>
+
+  <footer>
+    Free No-Ads Tools 2026 · 100% Client-Side Local Execution · Zero Upload &amp; Zero Watermark
+  </footer>
+</div>
+
+<script>
+(() => {
+  const I18N = {
+    zh: {
+      nav_home: '🏠 返回主页',
+      nav_zh: '🇨🇳 中文专栏',
+      nav_rec: '🎥 本地无水印录屏',
+      badge: '100% 纯前端本地处理 · 零上传 · 无水印 · 合同/简历绝对隐私',
+      title: '纯本地 PDF 合并 / 拆分 / 图片转 PDF 工具箱',
+      subtitle: '告别收费会员与云端泄密！所有 PDF 与图片均在你的浏览器内存中直接处理，支持多份 PDF 合并排序、按页码精准拆分、多张图片一键合成高清 PDF。',
+      tab_img: '🖼️ 图片转 PDF（纯离线）',
+      tab_merge: '📎 PDF 合并',
+      tab_split: '✂️ PDF 拆分提取',
+      drop_img: '点击或拖拽多张 JPG / PNG / WebP 图片到这里（支持排序）',
+      lbl_pagesize: '页面尺寸',
+      opt_fit: '自适应图片原始比例（无白边）',
+      lbl_quality: '画质压缩 (0.6 - 0.95)',
+      btn_img2pdf: '⚡ 生成并下载 PDF',
+      drop_merge: '点击或拖拽多份 PDF 文件到这里（可上下调整合并顺序）',
+      btn_merge: '📎 合并为一个 PDF 并下载',
+      drop_split: '点击或拖拽 1 份 PDF 文件到这里进行按页提取',
+      lbl_range: '要提取的页码范围（例如：1-3, 5, 8-10）',
+      btn_split: '✂️ 提取所选页面并下载',
+      cta_title: '⭐ 觉得好用？收藏 Free No-Ads Tools 2026 主页！',
+      cta_desc: '免费获取更多 0 广告开源神器（PDF24、LocalSend、OBS、Everything）与 5 款纯本地免安装网页工具。',
+      cta_home: '🏠 访问完整神器导航主页 →'
+    },
+    en: {
+      nav_home: '🏠 Home',
+      nav_zh: '🇨🇳 中文版',
+      nav_rec: '🎥 Local Screen Recorder',
+      badge: '100% Browser-Local · Zero Upload · No Watermark · Total Privacy',
+      title: 'Offline Zero-Upload PDF Merge, Split & Image-to-PDF Toolkit',
+      subtitle: 'Process PDFs and images strictly inside your browser memory. Merge multiple PDFs, extract custom page ranges, or convert JPG/PNG/WebP images to PDF with zero server uploads.',
+      tab_img: '🖼️ Image to PDF (100% Offline)',
+      tab_merge: '📎 Merge PDF',
+      tab_split: '✂️ Split / Extract PDF',
+      drop_img: 'Click or drag JPG / PNG / WebP images here (reorder supported)',
+      lbl_pagesize: 'Page Size',
+      opt_fit: 'Fit to image aspect ratio (no margins)',
+      lbl_quality: 'JPEG Quality (0.6 - 0.95)',
+      btn_img2pdf: '⚡ Build & Download PDF',
+      drop_merge: 'Click or drag multiple PDF files here (reorder supported)',
+      btn_merge: '📎 Merge into One PDF',
+      drop_split: 'Click or drag 1 PDF file here to extract pages',
+      lbl_range: 'Page range to extract (e.g. 1-3, 5, 8-10)',
+      btn_split: '✂️ Extract Selected Pages',
+      cta_title: '⭐ Like this tool? Bookmark Free No-Ads Tools 2026!',
+      cta_desc: 'Discover 12 ad-free open-source alternatives & 5 zero-upload browser-local utilities.',
+      cta_home: '🏠 Explore All Free Tools →'
+    }
+  };
+
+  let lang = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  const $ = id => document.getElementById(id);
+
+  function applyLang() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (I18N[lang][k]) el.textContent = I18N[lang][k];
+    });
+    $('langToggle').textContent = lang === 'zh' ? 'Switch to EN' : '切换中文';
+  }
+  $('langToggle').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; applyLang(); });
+  applyLang();
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      $('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  function showMsg(el, text, isErr = false) {
+    el.textContent = text;
+    el.className = 'status-msg show' + (isErr ? ' err' : '');
+  }
+
+  function downloadBytes(bytes, filename) {
+    const blob = new Blob([bytes], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
+
+  function bindDrop(zone, input, onFiles) {
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('drag'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.classList.remove('drag');
+      if (e.dataTransfer.files.length) onFiles(Array.from(e.dataTransfer.files));
+    });
+    input.addEventListener('change', () => {
+      if (input.files.length) onFiles(Array.from(input.files));
+      input.value = '';
+    });
+  }
+
+  // ===== 1. Pure-JS Zero-Dependency Image-to-PDF Engine =====
+  let imgFiles = [];
+  function renderImgList() {
+    const el = $('imgList');
+    el.innerHTML = '';
+    imgFiles.forEach((f, idx) => {
+      const row = document.createElement('div');
+      row.className = 'file-item';
+      row.innerHTML = `
+        <div><b>${idx + 1}. ${f.name}</b> <span class="meta">(${(f.size / 1024).toFixed(1)} KB)</span></div>
+        <div class="item-btns">
+          <button class="mini-btn" type="button" data-up="${idx}">↑</button>
+          <button class="mini-btn" type="button" data-dn="${idx}">↓</button>
+          <button class="mini-btn" type="button" data-rm="${idx}">✕</button>
+        </div>`;
+      el.appendChild(row);
+    });
+    el.querySelectorAll('[data-up]').forEach(b => b.onclick = () => {
+      const i = +b.dataset.up;
+      if (i > 0) { [imgFiles[i - 1], imgFiles[i]] = [imgFiles[i], imgFiles[i - 1]]; renderImgList(); }
+    });
+    el.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => {
+      const i = +b.dataset.dn;
+      if (i < imgFiles.length - 1) { [imgFiles[i + 1], imgFiles[i]] = [imgFiles[i], imgFiles[i + 1]]; renderImgList(); }
+    });
+    el.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => {
+      imgFiles.splice(+b.dataset.rm, 1); renderImgList();
+    });
+    $('btnImgToPdf').disabled = imgFiles.length === 0;
+  }
+
+  bindDrop($('imgDrop'), $('imgInput'), files => {
+    imgFiles.push(...files.filter(f => f.type.startsWith('image/')));
+    renderImgList();
+  });
+
+  function fileToJpegBytes(file, quality) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(blob => {
+          if (!blob) return reject(new Error('Canvas export failed'));
+          blob.arrayBuffer().then(buf => resolve({
+            bytes: new Uint8Array(buf),
+            width: canvas.width,
+            height: canvas.height
+          }));
+        }, 'image/jpeg', quality);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Invalid image: ' + file.name)); };
+      img.src = url;
+    });
+  }
+
+  function buildPdfFromJpegs(items, mode) {
+    const enc = new TextEncoder();
+    const parts = [];
+    let offset = 0;
+    const offsets = [0];
+    const pushStr = s => { const b = enc.encode(s); parts.push(b); offset += b.length; };
+    const pushBytes = b => { parts.push(b); offset += b.length; };
+
+    pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+    const pageObjIds = [];
+    let nextId = 3; // 1=Catalog, 2=Pages
+
+    // Reserve 1 and 2 later? Easier: compute IDs upfront
+    const totalObjs = 2 + items.length * 3;
+    const objOffsets = new Array(totalObjs + 1).fill(0);
+
+    // Obj 1: Catalog
+    objOffsets[1] = offset;
+    pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+    const kids = [];
+    for (let i = 0; i < items.length; i++) kids.push(`${3 + i * 3} 0 R`);
+
+    // Obj 2: Pages
+    objOffsets[2] = offset;
+    pushStr(`2 0 obj\n<< /Type /Pages /Kids [ ${kids.join(' ')} ] /Count ${items.length} >>\nendobj\n`);
+
+    for (let i = 0; i < items.length; i++) {
+      const { bytes, width, height } = items[i];
+      const pageId = 3 + i * 3;
+      const imgId = pageId + 1;
+      const contentId = pageId + 2;
+
+      let pw = width, ph = height, dx = 0, dy = 0, dw = width, dh = height;
+      if (mode === 'a4' || mode === 'a4l') {
+        pw = mode === 'a4' ? 595.28 : 841.89;
+        ph = mode === 'a4' ? 841.89 : 595.28;
+        const margin = 20;
+        const scale = Math.min((pw - margin * 2) / width, (ph - margin * 2) / height);
+        dw = width * scale;
+        dh = height * scale;
+        dx = (pw - dw) / 2;
+        dy = (ph - dh) / 2;
+      }
+
+      objOffsets[pageId] = offset;
+      pushStr(`${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw.toFixed(2)} ${ph.toFixed(2)}] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contentId} 0 R >>\nendobj\n`);
+
+      objOffsets[imgId] = offset;
+      pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`);
+      pushBytes(bytes);
+      pushStr('\nendstream\nendobj\n');
+
+      const contentStr = `q\n${dw.toFixed(2)} 0 0 ${dh.toFixed(2)} ${dx.toFixed(2)} ${dy.toFixed(2)} cm\n/Im0 Do\nQ\n`;
+      objOffsets[contentId] = offset;
+      pushStr(`${contentId} 0 obj\n<< /Length ${contentStr.length} >>\nstream\n${contentStr}endstream\nendobj\n`);
+    }
+
+    const xrefStart = offset;
+    pushStr(`xref\n0 ${totalObjs + 1}\n0000000000 65535 f \n`);
+    for (let id = 1; id <= totalObjs; id++) {
+      pushStr(String(objOffsets[id]).padStart(10, '0') + ' 00000 n \n');
+    }
+    pushStr(`trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`);
+
+    const out = new Uint8Array(offset);
+    let pos = 0;
+    for (const p of parts) { out.set(p, pos); pos += p.length; }
+    return out;
+  }
+
+  $('btnImgToPdf').addEventListener('click', async () => {
+    const st = $('imgStatus');
+    try {
+      showMsg(st, lang === 'zh' ? '正在本地合成 PDF...' : 'Building PDF locally...');
+      const q = Math.min(1, Math.max(0.5, Number($('imgQuality').value) || 0.88));
+      const mode = $('pageSizeSelect').value;
+      const items = [];
+      for (const f of imgFiles) items.push(await fileToJpegBytes(f, q));
+      const pdfBytes = buildPdfFromJpegs(items, mode);
+      downloadBytes(pdfBytes, `images-to-pdf-${Date.now()}.pdf`);
+      showMsg(st, lang === 'zh'
+        ? `✅ 已成功合成 ${items.length} 页 PDF（${(pdfBytes.length / 1024).toFixed(1)} KB），全程 0 上传！`
+        : `✅ Built ${items.length}-page PDF (${(pdfBytes.length / 1024).toFixed(1)} KB) 100% locally!`);
+    } catch (e) {
+      showMsg(st, e.message, true);
+    }
+  });
+
+  // ===== Lazy-load pdf-lib for Merge & Split (runs 100% client-side in memory) =====
+  let pdfLibPromise = null;
+  function ensurePdfLib() {
+    if (window.PDFLib) return Promise.resolve(window.PDFLib);
+    if (pdfLibPromise) return pdfLibPromise;
+    const urls = [
+      'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+      'https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js'
+    ];
+    pdfLibPromise = new Promise((resolve, reject) => {
+      let idx = 0;
+      function tryNext() {
+        if (idx >= urls.length) {
+          pdfLibPromise = null;
+          return reject(new Error(lang === 'zh'
+            ? '无法加载本地 PDF 引擎（离线环境请先联网缓存一次，或使用“图片转 PDF”纯离线功能）'
+            : 'Could not load PDF engine script. Check network once or use offline Image-to-PDF.'));
+        }
+        const s = document.createElement('script');
+        s.src = urls[idx++];
+        s.onload = () => window.PDFLib ? resolve(window.PDFLib) : tryNext();
+        s.onerror = () => tryNext();
+        document.head.appendChild(s);
+      }
+      tryNext();
+    });
+    return pdfLibPromise;
+  }
+
+  // ===== 2. PDF Merge =====
+  let mergeFiles = [];
+  function renderMergeList() {
+    const el = $('mergeList');
+    el.innerHTML = '';
+    mergeFiles.forEach((f, idx) => {
+      const row = document.createElement('div');
+      row.className = 'file-item';
+      row.innerHTML = `
+        <div><b>${idx + 1}. ${f.name}</b> <span class="meta">(${(f.size / 1024).toFixed(1)} KB)</span></div>
+        <div class="item-btns">
+          <button class="mini-btn" type="button" data-up="${idx}">↑</button>
+          <button class="mini-btn" type="button" data-dn="${idx}">↓</button>
+          <button class="mini-btn" type="button" data-rm="${idx}">✕</button>
+        </div>`;
+      el.appendChild(row);
+    });
+    el.querySelectorAll('[data-up]').forEach(b => b.onclick = () => {
+      const i = +b.dataset.up;
+      if (i > 0) { [mergeFiles[i - 1], mergeFiles[i]] = [mergeFiles[i], mergeFiles[i - 1]]; renderMergeList(); }
+    });
+    el.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => {
+      const i = +b.dataset.dn;
+      if (i < mergeFiles.length - 1) { [mergeFiles[i + 1], mergeFiles[i]] = [mergeFiles[i], mergeFiles[i + 1]]; renderMergeList(); }
+    });
+    el.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => {
+      mergeFiles.splice(+b.dataset.rm, 1); renderMergeList();
+    });
+    $('btnMergePdf').disabled = mergeFiles.length < 2;
+  }
+
+  bindDrop($('mergeDrop'), $('mergeInput'), files => {
+    mergeFiles.push(...files.filter(f => f.name.toLowerCase().endsWith('.pdf') || f.type === 'application/pdf'));
+    renderMergeList();
+  });
+
+  $('btnMergePdf').addEventListener('click', async () => {
+    const st = $('mergeStatus');
+    try {
+      showMsg(st, lang === 'zh' ? '正在本地合并 PDF...' : 'Merging PDFs locally...');
+      const { PDFDocument } = await ensurePdfLib();
+      const merged = await PDFDocument.create();
+      for (const f of mergeFiles) {
+        const doc = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true });
+        const pages = await merged.copyPages(doc, doc.getPageIndices());
+        pages.forEach(p => merged.addPage(p));
+      }
+      const bytes = await merged.save();
+      downloadBytes(bytes, `merged-${Date.now()}.pdf`);
+      showMsg(st, lang === 'zh'
+        ? `✅ 已合并 ${mergeFiles.length} 份 PDF，共 ${merged.getPageCount()} 页（${(bytes.length / 1024).toFixed(1)} KB）`
+        : `✅ Merged ${mergeFiles.length} PDFs (${merged.getPageCount()} pages, ${(bytes.length / 1024).toFixed(1)} KB)`);
+    } catch (e) {
+      showMsg(st, e.message, true);
+    }
+  });
+
+  // ===== 3. PDF Split / Extract =====
+  let splitFile = null;
+  bindDrop($('splitDrop'), $('splitInput'), files => {
+    const f = files.find(x => x.name.toLowerCase().endsWith('.pdf') || x.type === 'application/pdf');
+    if (!f) return;
+    splitFile = f;
+    $('splitInfo').innerHTML = `<div class="file-item"><div><b>${f.name}</b> <span class="meta">(${(f.size / 1024).toFixed(1)} KB)</span></div></div>`;
+    $('btnSplitPdf').disabled = false;
+  });
+
+  function parsePageRange(str, maxPage) {
+    const set = new Set();
+    for (const part of str.split(/[,，\s]+/).filter(Boolean)) {
+      const m = part.match(/^(\d+)-(\d+)$/);
+      if (m) {
+        let a = Math.max(1, +m[1]), b = Math.min(maxPage, +m[2]);
+        for (let i = a; i <= b; i++) set.add(i - 1);
+      } else if (/^\d+$/.test(part)) {
+        const n = +part;
+        if (n >= 1 && n <= maxPage) set.add(n - 1);
+      }
+    }
+    return Array.from(set).sort((a, b) => a - b);
+  }
+
+  $('btnSplitPdf').addEventListener('click', async () => {
+    const st = $('splitStatus');
+    try {
+      if (!splitFile) return;
+      showMsg(st, lang === 'zh' ? '正在本地拆分提取...' : 'Extracting pages locally...');
+      const { PDFDocument } = await ensurePdfLib();
+      const src = await PDFDocument.load(await splitFile.arrayBuffer(), { ignoreEncryption: true });
+      const total = src.getPageCount();
+      const rangeStr = $('pageRange').value.trim() || `1-${total}`;
+      const indices = parsePageRange(rangeStr, total);
+      if (!indices.length) throw new Error(lang === 'zh' ? `页码超出范围（总页数：${total}）` : `Invalid page range (total pages: ${total})`);
+      const out = await PDFDocument.create();
+      const pages = await out.copyPages(src, indices);
+      pages.forEach(p => out.addPage(p));
+      const bytes = await out.save();
+      downloadBytes(bytes, `extracted-${Date.now()}.pdf`);
+      showMsg(st, lang === 'zh'
+        ? `✅ 已提取 ${indices.length} 页（原文档共 ${total} 页），全程 0 上传！`
+        : `✅ Extracted ${indices.length} pages (out of ${total}) 100% locally!`);
+    } catch (e) {
+      showMsg(st, e.message, true);
+    }
+  });
+})();
+</script>
+</body>
+</html>
