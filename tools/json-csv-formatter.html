@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>离线 JSON 格式化校验 + JSON/CSV 一键互转（Excel 兼容不乱码）| Offline JSON Formatter &amp; CSV Converter</title>
+<meta name="description" content="100% 浏览器本地离线运行的免费 JSON 格式化、语法校验、压缩及 JSON 与 CSV 双向互转工具。自动支持嵌套字段展开与 Excel UTF-8 BOM 防乱码导出，零数据上传。">
+<meta name="keywords" content="JSON格式化,JSON校验,JSON转CSV,CSV转JSON,Excel导出防乱码,离线JSON工具,免费开发者工具,json formatter offline,json to csv converter,csv to json local">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aa8601213213.github.io/free-no-ads-tools-2026/tools/json-csv-formatter.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="离线 JSON 格式化校验 + JSON/CSV 一键互转（Excel 兼容 UTF-8 BOM）">
+<meta property="og:description" content="粘贴或拖入文件 1 秒转换，实时表格预览与一键导出 Excel 兼容 CSV，100% 浏览器本地运行零上传。">
+<meta property="og:url" content="https://aa8601213213.github.io/free-no-ads-tools-2026/tools/json-csv-formatter.html">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Offline JSON Formatter & JSON/CSV Converter",
+  "url": "https://aa8601213213.github.io/free-no-ads-tools-2026/tools/json-csv-formatter.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "100% client-side JSON formatter, validator, minifier, and bidirectional JSON/CSV converter with Excel-safe UTF-8 BOM export."
+}
+</script>
+<style>
+:root {
+  --bg: #0b101b;
+  --surface: #131b2c;
+  --surface2: #19243a;
+  --line: #253452;
+  --txt: #e9effa;
+  --dim: #95a7c4;
+  --mint: #34d399;
+  --blue: #60a5fa;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--txt);
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+}
+a { color: var(--mint); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(11,16,27,.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.brand { font-weight: 700; color: var(--txt); font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.brand span { color: var(--mint); }
+.nav-links { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.nav-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--dim);
+  background: var(--surface);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nav-btn:hover, .nav-btn.active {
+  border-color: rgba(52,211,153,.55);
+  color: var(--mint);
+  background: rgba(52,211,153,.14);
+  text-decoration: none;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
+.hero {
+  background: linear-gradient(135deg, rgba(52,211,153,.11), rgba(96,165,250,.08));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mint);
+  background: rgba(52,211,153,.14);
+  border: 1px solid rgba(52,211,153,.35);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+h1 { margin: 0 0 6px; font-size: 24px; line-height: 1.3; }
+.sub { margin: 0; color: var(--dim); font-size: 14px; max-width: 740px; }
+
+.mode-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab {
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--dim);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab.active, .tab:hover {
+  background: rgba(52,211,153,.16);
+  color: var(--mint);
+  border-color: rgba(52,211,153,.5);
+}
+.toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(52,211,153,.45);
+  background: rgba(52,211,153,.15);
+  color: var(--mint);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: rgba(52,211,153,.26); }
+.btn-primary { background: var(--mint); color: #062118; border-color: var(--mint); }
+.btn-primary:hover { background: #4ade80; }
+.btn-ghost { background: var(--surface2); color: var(--txt); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+select.mini {
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  color: var(--txt);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+.chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--dim);
+  cursor: pointer;
+}
+.chk input { accent-color: var(--mint); }
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.status-ok { color: var(--mint); font-weight: 600; }
+.status-err { color: var(--rose); font-weight: 600; }
+
+.editors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 860px) {
+  .editors { grid-template-columns: 1fr; }
+}
+.pane {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.pane-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+}
+.pane-head span.meta { font-size: 12px; color: var(--dim); font-weight: 400; }
+textarea {
+  width: 100%;
+  min-height: 360px;
+  background: #0d1424;
+  color: #e6eefc;
+  border: none;
+  padding: 14px;
+  resize: vertical;
+  font: 13.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  outline: none;
+}
+textarea.dragover { outline: 2px dashed var(--mint); background: rgba(52,211,153,.06); }
+
+.table-panel {
+  margin-top: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  display: none;
+}
+.table-panel h3 { margin: 0 0 10px; font-size: 14.5px; color: var(--mint); }
+.table-scroll { overflow-x: auto; max-height: 300px; border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+th { background: var(--surface2); color: var(--blue); position: sticky; top: 0; }
+tr:hover td { background: rgba(52,211,153,.05); }
+
+.cta-box {
+  margin-top: 28px;
+  background: linear-gradient(135deg, rgba(96,165,250,.09), rgba(52,211,153,.09));
+  border: 1px solid rgba(52,211,153,.32);
+  border-radius: 16px;
+  padding: 20px 22px;
+}
+.cta-box h2 { margin: 0 0 6px; font-size: 17px; }
+.cta-box > p { margin: 0 0 14px; color: var(--dim); font-size: 13.5px; }
+.cta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.cta-item {
+  background: rgba(19,27,44,.92);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px;
+}
+.cta-item h3 { margin: 0 0 4px; font-size: 14.5px; }
+.cta-item p { margin: 0 0 8px; font-size: 12.5px; color: var(--dim); }
+.cta-tag { color: var(--amber); font-size: 12px; font-weight: 600; }
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #102a22;
+  color: var(--mint);
+  border: 1px solid rgba(52,211,153,.5);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all .2s ease;
+  z-index: 99;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+footer { margin-top: 24px; text-align: center; font-size: 13px; color: var(--dim); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../">🧰 <span>Free No-Ads Tools</span> / <span data-i18n="navTitle">JSON/CSV 离线互转</span></a>
+    <nav class="nav-links">
+      <a class="nav-btn" href="./image-compress-exif.html" data-i18n="tool1">🖼️ 图片压缩去EXIF</a>
+      <a class="nav-btn" href="./wifi-qr-card.html" data-i18n="tool2">📶 Wi-Fi 海报二维码</a>
+      <a class="nav-btn active" href="./json-csv-formatter.html" data-i18n="tool3">⚡ JSON/CSV 互转</a>
+      <a class="nav-btn" href="../zh/" data-i18n="zhHub">🇨🇳 中文专栏</a>
+      <button id="langToggle" class="nav-btn" type="button">EN / 中文</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <span class="badge" data-i18n="badge">100% 离线本地运行 · 零数据上传 · Excel UTF-8 BOM 防乱码</span>
+      <h1 data-i18n="h1">离线 JSON 格式化校验 + JSON/CSV 一键互转</h1>
+      <p class="sub" data-i18n="sub">粘贴文本或直接拖入 `.json` / `.csv` 文件即可秒转。支持语法错误精准定位、嵌套 JSON 自动扁平化展列、表格预览与 Excel 兼容 CSV 一键导出。</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button id="demoJsonBtn" class="btn" type="button" data-i18n="demoJson">✨ 示例 JSON 数据</button>
+      <button id="demoCsvBtn" class="btn btn-ghost" type="button" data-i18n="demoCsv">📄 示例 CSV 数据</button>
+    </div>
+  </section>
+
+  <div class="mode-bar">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-mode="format" type="button" data-i18n="mFormat">🔧 JSON 格式化 / 校验 / 压缩</button>
+      <button class="tab" data-mode="json2csv" type="button" data-i18n="mJ2C">📊 JSON → CSV (Excel)</button>
+      <button class="tab" data-mode="csv2json" type="button" data-i18n="mC2J">🔄 CSV → JSON</button>
+    </div>
+    <label class="btn btn-ghost" style="cursor:pointer;">
+      <span data-i18n="importFile">📂 导入本地文件</span>
+      <input id="fileInput" type="file" accept=".json,.csv,.txt" hidden>
+    </label>
+  </div>
+
+  <div class="toolbar">
+    <button id="runBtn" class="btn btn-primary" type="button" data-i18n="run">⚡ 立即执行</button>
+    <button id="minifyBtn" class="btn btn-ghost" type="button" data-i18n="minify">📦 压缩为单行</button>
+    <select id="indentSel" class="mini" title="Indent">
+      <option value="2">缩进 2 空格 / 2 Spaces</option>
+      <option value="4">缩进 4 空格 / 4 Spaces</option>
+      <option value="tab">Tab 缩进</option>
+    </select>
+    <select id="delimSel" class="mini" title="Delimiter" style="display:none;">
+      <option value=",">逗号分隔 (,)</option>
+      <option value=";">分号分隔 (;)</option>
+      <option value="tab">制表符 (TSV)</option>
+    </select>
+    <label class="chk" id="sortKeysWrap"><input id="sortKeys" type="checkbox"> <span data-i18n="sortKeys">键名排序</span></label>
+    <label class="chk" id="bomWrap" style="display:none;"><input id="utf8Bom" type="checkbox" checked> <span data-i18n="bomLabel">Excel 防乱码 (UTF-8 BOM)</span></label>
+    <label class="chk" id="autoTypeWrap" style="display:none;"><input id="autoType" type="checkbox" checked> <span data-i18n="autoType">自动识别数字/布尔</span></label>
+    <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;">
+      <button id="copyBtn" class="btn" type="button" data-i18n="copy">📋 复制结果</button>
+      <button id="exportBtn" class="btn" type="button" data-i18n="export">⬇️ 导出文件</button>
+      <button id="clearBtn" class="btn btn-ghost" type="button" data-i18n="clear">清空</button>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <div id="statusText" class="status-ok">✅ 就绪：已加载示例数据，可立即编辑或切换转换模式</div>
+    <div id="statsText" style="color:var(--dim);font-size:12.5px;">—</div>
+  </div>
+
+  <div class="editors">
+    <div class="pane">
+      <div class="pane-head">
+        <span id="inTitle" data-i18n="inLabel">输入区（支持拖拽 .json / .csv 文件）</span>
+        <span id="inMeta" class="meta">0 chars</span>
+      </div>
+      <textarea id="inputArea" spellcheck="false" placeholder="在此粘贴 JSON 或 CSV..."></textarea>
+    </div>
+    <div class="pane">
+      <div class="pane-head">
+        <span id="outTitle" data-i18n="outLabel">输出区（100% 本地实时生成）</span>
+        <span id="outMeta" class="meta">0 chars</span>
+      </div>
+      <textarea id="outputArea" spellcheck="false" readonly placeholder="转换或格式化后的结果将显示在这里..."></textarea>
+    </div>
+  </div>
+
+  <section id="tablePanel" class="table-panel">
+    <h3 id="tableTitle">📊 表格预览（前 50 行）</h3>
+    <div class="table-scroll">
+      <table id="previewTable"></table>
+    </div>
+  </section>
+
+  <section class="cta-box">
+    <h2 data-i18n="ctaTitle">🚀 觉得好用？顺手收藏本页，关注全平台持续领免费无广告神器</h2>
+    <p data-i18n="ctaSub">我们长期分享 100% 免费开源效率工具、纯本地小应用与电脑防踩坑实测：</p>
+    <div class="cta-grid">
+      <div class="cta-item">
+        <h3>🎬 快手号「网天下AIGC」</h3>
+        <p data-i18n="ctaKs">60 秒真实录屏，直击免费平替与效率神器。</p>
+        <span class="cta-tag">快手搜索关注：网天下AIGC</span>
+      </div>
+      <div class="cta-item">
+        <h3>📺 B站主页「网天下AIGC」</h3>
+        <p data-i18n="ctaBili">保姆级参数实测、电脑提速与开源软件合集。</p>
+        <a href="https://space.bilibili.com/105344475" target="_blank" rel="noopener">前往 B站主页 &rarr;</a>
+      </div>
+      <div class="cta-item">
+        <h3>▶️ 油管频道 (YouTube)</h3>
+        <p data-i18n="ctaYt">中英双语开源软件短视频与本地工具演示。</p>
+        <a href="https://www.youtube.com/channel/UC8QCqAvwz2f_v2i-WXO131w" target="_blank" rel="noopener">Subscribe on YouTube &rarr;</a>
+      </div>
+      <div class="cta-item">
+        <h3>𝕏 Twitter / X (@GDYJYNK)</h3>
+        <p data-i18n="ctaX">每日精选海外热门免费工具与本地离线技巧。</p>
+        <a href="https://x.com/GDYJYNK" target="_blank" rel="noopener">Follow @GDYJYNK &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="../">← 返回英文/全球版首页</a> · <a href="../zh/">中文神器专栏</a> · <a href="https://github.com/Aa8601213213/free-no-ads-tools-2026" target="_blank" rel="noopener">GitHub Open Source</a> · 100% Client-Side Processing
+  </footer>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const I18N = {
+  zh: {
+    navTitle: 'JSON/CSV 离线互转',
+    tool1: '🖼️ 图片压缩去EXIF',
+    tool2: '📶 Wi-Fi 海报二维码',
+    tool3: '⚡ JSON/CSV 互转',
+    zhHub: '🇨🇳 中文专栏',
+    badge: '100% 离线本地运行 · 零数据上传 · Excel UTF-8 BOM 防乱码',
+    h1: '离线 JSON 格式化校验 + JSON/CSV 一键互转',
+    sub: '粘贴文本或直接拖入 .json / .csv 文件即可秒转。支持语法错误精准定位、嵌套 JSON 自动扁平化展列、表格预览与 Excel 兼容 CSV 一键导出。',
+    demoJson: '✨ 示例 JSON 数据',
+    demoCsv: '📄 示例 CSV 数据',
+    mFormat: '🔧 JSON 格式化 / 校验 / 压缩',
+    mJ2C: '📊 JSON → CSV (Excel)',
+    mC2J: '🔄 CSV → JSON',
+    importFile: '📂 导入本地文件',
+    run: '⚡ 立即执行',
+    minify: '📦 压缩为单行',
+    sortKeys: '键名排序',
+    bomLabel: 'Excel 防乱码 (UTF-8 BOM)',
+    autoType: '自动识别数字/布尔',
+    copy: '📋 复制结果',
+    export: '⬇️ 导出文件',
+    clear: '清空',
+    inLabel: '输入区（支持拖拽 .json / .csv 文件）',
+    outLabel: '输出区（100% 本地实时生成）',
+    ctaTitle: '🚀 觉得好用？顺手收藏本页，关注全平台持续领免费无广告神器',
+    ctaSub: '我们长期分享 100% 免费开源效率工具、纯本地小应用与电脑防踩坑实测：',
+    ctaKs: '60 秒真实录屏，直击免费平替与效率神器。',
+    ctaBili: '保姆级参数实测、电脑提速与开源软件合集。',
+    ctaYt: '中英双语开源软件短视频与本地工具演示。',
+    ctaX: '每日精选海外热门免费工具与本地离线技巧。'
+  },
+  en: {
+    navTitle: 'JSON/CSV Offline Tool',
+    tool1: '🖼️ Image Compress & EXIF',
+    tool2: '📶 Wi-Fi QR Card',
+    tool3: '⚡ JSON/CSV Tool',
+    zhHub: '🇨🇳 CN Guides',
+    badge: '100% Offline Local · Zero Uploads · Excel UTF-8 BOM Safe',
+    h1: 'Offline JSON Formatter, Validator & JSON/CSV Converter',
+    sub: 'Paste or drag .json / .csv files to format, validate, flatten nested objects, preview tables, and export Excel-ready UTF-8 BOM CSV files completely offline.',
+    demoJson: '✨ Sample JSON',
+    demoCsv: '📄 Sample CSV',
+    mFormat: '🔧 Format / Validate / Minify',
+    mJ2C: '📊 JSON → CSV (Excel)',
+    mC2J: '🔄 CSV → JSON',
+    importFile: '📂 Import File',
+    run: '⚡ Convert / Run',
+    minify: '📦 Minify',
+    sortKeys: 'Sort Keys',
+    bomLabel: 'Excel UTF-8 BOM',
+    autoType: 'Auto-parse numbers/booleans',
+    copy: '📋 Copy Output',
+    export: '⬇️ Export File',
+    clear: 'Clear',
+    inLabel: 'Input (Paste or drop .json / .csv)',
+    outLabel: 'Output (100% Local)',
+    ctaTitle: '🚀 Bookmark this tool & follow for more free ad-free utilities',
+    ctaSub: 'We share 100% free open-source alternatives, local web utilities, and hands-on guides:',
+    ctaKs: '60-second screen-recorded demos of free ad-free tools.',
+    ctaBili: 'Deep tutorials, benchmarks, and PC optimization guides.',
+    ctaYt: 'Bilingual open-source tool demos and quick walkthroughs.',
+    ctaX: 'Daily curated free local tools and productivity tips.'
+  }
+};
+
+const SAMPLE_JSON = JSON.stringify([
+  { id: 101, name: "LocalSend", category: "文件传输", price: 0, openSource: true, meta: { platform: "Win/Mac/Mobile", rating: 4.9 } },
+  { id: 102, name: "PDF24 Tools", category: "PDF 办公", price: 0, openSource: false, meta: { platform: "Web/Windows", rating: 4.8 } },
+  { id: 103, name: "WizTree", category: "C盘清理", price: 0, openSource: false, meta: { platform: "Windows", rating: 4.9 } },
+  { id: 104, name: "RustDesk", category: "远程桌面", price: 0, openSource: true, meta: { platform: "All Platforms", rating: 4.8 } }
+], null, 2);
+
+const SAMPLE_CSV = `id,name,category,price,openSource,platform\n101,LocalSend,文件传输,0,true,Win/Mac/Mobile\n102,"PDF24 Tools","PDF 办公",0,false,Web/Windows\n103,WizTree,C盘清理,0,false,Windows\n104,RustDesk,远程桌面,0,true,"Win, Mac, Linux"`;
+
+let lang = 'zh';
+let mode = 'format';
+
+const inputArea = document.getElementById('inputArea');
+const outputArea = document.getElementById('outputArea');
+const statusText = document.getElementById('statusText');
+const statsText = document.getElementById('statsText');
+const tablePanel = document.getElementById('tablePanel');
+const previewTable = document.getElementById('previewTable');
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._tm);
+  showToast._tm = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function applyLang() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (I18N[lang][k]) el.textContent = I18N[lang][k];
+  });
+}
+document.getElementById('langToggle').addEventListener('click', () => {
+  lang = lang === 'zh' ? 'en' : 'zh';
+  applyLang();
+});
+
+function sortObjectKeys(val) {
+  if (Array.isArray(val)) return val.map(sortObjectKeys);
+  if (val && typeof val === 'object') {
+    const out = {};
+    Object.keys(val).sort().forEach(k => { out[k] = sortObjectKeys(val[k]); });
+    return out;
+  }
+  return val;
+}
+
+function flattenObj(obj, prefix = '', out = {}) {
+  if (obj === null || obj === undefined) {
+    if (prefix) out[prefix] = '';
+    return out;
+  }
+  if (typeof obj !== 'object' || Array.isArray(obj)) {
+    out[prefix || 'value'] = Array.isArray(obj) ? JSON.stringify(obj) : obj;
+    return out;
+  }
+  for (const [k, v] of Object.entries(obj)) {
+    const key = prefix ? `${prefix}.${k}` : k;
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      flattenObj(v, key, out);
+    } else {
+      out[key] = Array.isArray(v) ? JSON.stringify(v) : (v ?? '');
+    }
+  }
+  return out;
+}
+
+function csvEscape(v, delim) {
+  const s = String(v ?? '');
+  if (s.includes('"') || s.includes('\n') || s.includes('\r') || s.includes(delim)) {
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  return s;
+}
+
+// RFC 4180 compliant CSV parser
+function parseCSV(text, delim) {
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let inQuotes = false;
+  const src = text.replace(/^\uFEFF/, '');
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (src[i + 1] === '"') { cell += '"'; i++; }
+        else inQuotes = false;
+      } else {
+        cell += ch;
+      }
+    } else {
+      if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === delim) {
+        row.push(cell);
+        cell = '';
+      } else if (ch === '\r') {
+        if (src[i + 1] === '\n') i++;
+        row.push(cell);
+        rows.push(row);
+        row = [];
+        cell = '';
+      } else if (ch === '\n') {
+        row.push(cell);
+        rows.push(row);
+        row = [];
+        cell = '';
+      } else {
+        cell += ch;
+      }
+    }
+  }
+  if (cell.length > 0 || row.length > 0) {
+    row.push(cell);
+    rows.push(row);
+  }
+  return rows.filter(r => r.some(c => c.trim() !== ''));
+}
+
+function renderTable(headers, rows) {
+  if (!headers.length || !rows.length) {
+    tablePanel.style.display = 'none';
+    return;
+  }
+  tablePanel.style.display = 'block';
+  const maxRows = Math.min(rows.length, 50);
+  document.getElementById('tableTitle').textContent = lang === 'zh'
+    ? `📊 表格预览（共 ${rows.length} 行 × ${headers.length} 列，显示前 ${maxRows} 行）`
+    : `📊 Table Preview (${rows.length} rows × ${headers.length} cols, showing first ${maxRows})`;
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let html = '<thead><tr>' + headers.map(h => `<th>${esc(h)}</th>`).join('') + '</tr></thead><tbody>';
+  for (let i = 0; i < maxRows; i++) {
+    html += '<tr>' + headers.map((_, ci) => `<td>${esc(rows[i][ci])}</td>`).join('') + '</tr>';
+  }
+  html += '</tbody>';
+  previewTable.innerHTML = html;
+}
+
+function getIndent() {
+  const v = document.getElementById('indentSel').value;
+  return v === 'tab' ? '\t' : parseInt(v, 10);
+}
+function getDelim() {
+  const v = document.getElementById('delimSel').value;
+  return v === 'tab' ? '\t' : v;
+}
+
+function setMode(newMode) {
+  mode = newMode;
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  document.getElementById('minifyBtn').style.display = mode === 'format' ? '' : 'none';
+  document.getElementById('indentSel').style.display = mode !== 'json2csv' ? '' : 'none';
+  document.getElementById('sortKeysWrap').style.display = mode === 'format' ? '' : 'none';
+  document.getElementById('delimSel').style.display = mode !== 'format' ? '' : 'none';
+  document.getElementById('bomWrap').style.display = mode === 'json2csv' ? '' : 'none';
+  document.getElementById('autoTypeWrap').style.display = mode === 'csv2json' ? '' : 'none';
+  tablePanel.style.display = 'none';
+  runProcess();
+}
+
+function runProcess(minify = false) {
+  const raw = inputArea.value.trim();
+  document.getElementById('inMeta').textContent = `${raw.length} chars · ${raw ? raw.split('\n').length : 0} lines`;
+  if (!raw) {
+    outputArea.value = '';
+    document.getElementById('outMeta').textContent = '0 chars';
+    statusText.className = 'status-ok';
+    statusText.textContent = lang === 'zh' ? '等待输入数据...' : 'Waiting for input...';
+    statsText.textContent = '—';
+    tablePanel.style.display = 'none';
+    return;
+  }
+
+  try {
+    if (mode === 'format') {
+      let data = JSON.parse(raw);
+      if (document.getElementById('sortKeys').checked) data = sortObjectKeys(data);
+      const out = minify ? JSON.stringify(data) : JSON.stringify(data, null, getIndent());
+      outputArea.value = out;
+      const count = Array.isArray(data) ? `${data.length} items` : (typeof data === 'object' && data ? `${Object.keys(data).length} keys` : typeof data);
+      statusText.className = 'status-ok';
+      statusText.textContent = lang === 'zh' ? (minify ? '✅ JSON 校验通过并已压缩为单行' : '✅ JSON 语法完全合法，格式化完成') : '✅ Valid JSON formatted';
+      statsText.textContent = `${count} · ${out.length} chars`;
+      tablePanel.style.display = 'none';
+    } else if (mode === 'json2csv') {
+      let data = JSON.parse(raw);
+      if (!Array.isArray(data)) data = [data];
+      const flatRows = data.map(item => flattenObj(item));
+      const headerSet = new Set();
+      flatRows.forEach(r => Object.keys(r).forEach(k => headerSet.add(k)));
+      const headers = Array.from(headerSet);
+      const delim = getDelim();
+      const matrix = flatRows.map(r => headers.map(h => r[h] ?? ''));
+      const csvLines = [headers.map(h => csvEscape(h, delim)).join(delim)]
+        .concat(matrix.map(r => r.map(c => csvEscape(c, delim)).join(delim)));
+      outputArea.value = csvLines.join('\n');
+      renderTable(headers, matrix);
+      statusText.className = 'status-ok';
+      statusText.textContent = lang === 'zh'
+        ? `✅ 转换成功：${matrix.length} 行 × ${headers.length} 列（导出自动带 Excel UTF-8 BOM）`
+        : `✅ Converted ${matrix.length} rows × ${headers.length} columns`;
+      statsText.textContent = `${matrix.length} rows · ${headers.length} cols`;
+    } else if (mode === 'csv2json') {
+      const delim = getDelim();
+      const rows = parseCSV(raw, delim);
+      if (rows.length < 2) throw new Error(lang === 'zh' ? 'CSV 至少需要 1 行表头和 1 行数据' : 'CSV needs at least a header row and 1 data row');
+      const headers = rows[0].map((h, i) => h.trim() || `col_${i + 1}`);
+      const auto = document.getElementById('autoType').checked;
+      const coerce = v => {
+        if (!auto) return v;
+        const s = v.trim();
+        if (s === 'true') return true;
+        if (s === 'false') return false;
+        if (s === 'null') return null;
+        if (s !== '' && !isNaN(Number(s)) && !/^0\d+/.test(s)) return Number(s);
+        return v;
+      };
+      const objs = rows.slice(1).map(r => {
+        const o = {};
+        headers.forEach((h, i) => { o[h] = coerce(r[i] ?? ''); });
+        return o;
+      });
+      outputArea.value = JSON.stringify(objs, null, getIndent());
+      renderTable(headers, rows.slice(1));
+      statusText.className = 'status-ok';
+      statusText.textContent = lang === 'zh'
+        ? `✅ CSV 解析成功：共 ${objs.length} 条 JSON 对象`
+        : `✅ Parsed ${objs.length} JSON objects from CSV`;
+      statsText.textContent = `${objs.length} records · ${headers.length} fields`;
+    }
+    document.getElementById('outMeta').textContent = `${outputArea.value.length} chars · ${outputArea.value.split('\n').length} lines`;
+  } catch (err) {
+    statusText.className = 'status-err';
+    statusText.textContent = `❌ ${err.message}`;
+    statsText.textContent = lang === 'zh' ? '请检查输入格式或切换对应模式' : 'Check syntax or active mode';
+  }
+}
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => setMode(btn.dataset.mode));
+});
+document.getElementById('runBtn').addEventListener('click', () => runProcess(false));
+document.getElementById('minifyBtn').addEventListener('click', () => runProcess(true));
+document.getElementById('indentSel').addEventListener('change', () => runProcess(false));
+document.getElementById('delimSel').addEventListener('change', () => runProcess(false));
+document.getElementById('sortKeys').addEventListener('change', () => runProcess(false));
+document.getElementById('autoType').addEventListener('change', () => runProcess(false));
+inputArea.addEventListener('input', () => runProcess(false));
+
+document.getElementById('demoJsonBtn').addEventListener('click', () => {
+  inputArea.value = SAMPLE_JSON;
+  if (mode === 'csv2json') setMode('json2csv');
+  else runProcess(false);
+  showToast(lang === 'zh' ? '已加载示例 JSON 数据' : 'Sample JSON loaded');
+});
+document.getElementById('demoCsvBtn').addEventListener('click', () => {
+  inputArea.value = SAMPLE_CSV;
+  setMode('csv2json');
+  showToast(lang === 'zh' ? '已加载示例 CSV 并自动转为 JSON' : 'Sample CSV loaded & converted');
+});
+
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  if (!outputArea.value) return;
+  try {
+    await navigator.clipboard.writeText(outputArea.value);
+    showToast(lang === 'zh' ? '已复制结果到剪贴板' : 'Copied to clipboard');
+  } catch {
+    outputArea.select();
+    document.execCommand('copy');
+    showToast(lang === 'zh' ? '已复制结果到剪贴板' : 'Copied to clipboard');
+  }
+});
+
+document.getElementById('exportBtn').addEventListener('click', () => {
+  if (!outputArea.value) return;
+  const isCsv = mode === 'json2csv';
+  const bom = isCsv && document.getElementById('utf8Bom').checked ? '\uFEFF' : '';
+  const blob = new Blob([bom + outputArea.value], { type: isCsv ? 'text/csv;charset=utf-8' : 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = isCsv ? 'converted_excel_safe.csv' : 'formatted_output.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  showToast(lang === 'zh' ? (isCsv ? '已导出 Excel 兼容 CSV 文件' : '已导出 JSON 文件') : 'File exported');
+});
+
+document.getElementById('clearBtn').addEventListener('click', () => {
+  inputArea.value = '';
+  runProcess(false);
+});
+
+// File import & drag-drop
+function handleFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    inputArea.value = reader.result;
+    if (file.name.toLowerCase().endsWith('.csv')) setMode('csv2json');
+    else runProcess(false);
+    showToast((lang === 'zh' ? '已导入本地文件：' : 'Imported: ') + file.name);
+  };
+  reader.readAsText(file, 'utf-8');
+}
+document.getElementById('fileInput').addEventListener('change', e => handleFile(e.target.files[0]));
+inputArea.addEventListener('dragover', e => { e.preventDefault(); inputArea.classList.add('dragover'); });
+inputArea.addEventListener('dragleave', () => inputArea.classList.remove('dragover'));
+inputArea.addEventListener('drop', e => {
+  e.preventDefault();
+  inputArea.classList.remove('dragover');
+  if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+});
+
+// Auto-load sample JSON on start for instant usability
+inputArea.value = SAMPLE_JSON;
+applyLang();
+runProcess(false);
+</script>
+</body>
+</html>

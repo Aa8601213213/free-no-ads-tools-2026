@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高颜值 Wi-Fi 扫码连网海报卡片 &amp; 万能高清二维码生成器（纯本地无外链）| Wi-Fi QR Poster Card Generator</title>
+<meta name="description" content="100% 浏览器本地运行的免费 Wi-Fi 扫码连网海报卡片与万能高清二维码生成器。零上传、无水印、无外链，输入 Wi-Fi 名称密码 1 秒渲染门店/家庭 A4 与手机高清卡片并一键导出 PNG。">
+<meta name="keywords" content="Wi-Fi二维码生成,WiFi扫码连网海报,门店WiFi卡片制作,免费高清二维码生成器,纯本地二维码,wifi qr code card generator,printable wifi poster free">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aa8601213213.github.io/free-no-ads-tools-2026/tools/wifi-qr-card.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="高颜值 Wi-Fi 扫码连网海报卡片 &amp; 万能高清二维码生成器（100% 本地）">
+<meta property="og:description" content="输入 Wi-Fi 名称与密码，实时生成 4 套高颜值门店/家庭扫码连网海报，一键导出高清 PNG 或直接打印 A4，密码全程不上传服务器。">
+<meta property="og:url" content="https://aa8601213213.github.io/free-no-ads-tools-2026/tools/wifi-qr-card.html">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Wi-Fi QR Poster Card & Universal HD QR Code Generator",
+  "url": "https://aa8601213213.github.io/free-no-ads-tools-2026/tools/wifi-qr-card.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "100% browser-local Wi-Fi QR poster card maker and universal HD QR code generator with zero external dependencies or server uploads."
+}
+</script>
+<style>
+:root {
+  --bg: #0b101b;
+  --surface: #131b2c;
+  --surface2: #19243a;
+  --line: #253452;
+  --txt: #e9effa;
+  --dim: #95a7c4;
+  --mint: #34d399;
+  --blue: #60a5fa;
+  --amber: #fbbf24;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--txt);
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+}
+a { color: var(--mint); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(11,16,27,.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.brand { font-weight: 700; color: var(--txt); font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.brand span { color: var(--mint); }
+.nav-links { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.nav-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--dim);
+  background: var(--surface);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nav-btn:hover, .nav-btn.active {
+  border-color: rgba(52,211,153,.55);
+  color: var(--mint);
+  background: rgba(52,211,153,.14);
+  text-decoration: none;
+}
+.wrap { max-width: 1140px; margin: 0 auto; padding: 24px 20px 64px; }
+.hero {
+  background: linear-gradient(135deg, rgba(52,211,153,.11), rgba(96,165,250,.08));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mint);
+  background: rgba(52,211,153,.14);
+  border: 1px solid rgba(52,211,153,.35);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+h1 { margin: 0 0 6px; font-size: 24px; line-height: 1.3; }
+.sub { margin: 0; color: var(--dim); font-size: 14px; max-width: 720px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(52,211,153,.45);
+  background: rgba(52,211,153,.15);
+  color: var(--mint);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: rgba(52,211,153,.26); }
+.btn-primary { background: var(--mint); color: #062118; border-color: var(--mint); }
+.btn-primary:hover { background: #4ade80; }
+.btn-ghost { background: var(--surface2); color: var(--txt); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+
+.workspace {
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 880px) {
+  .workspace { grid-template-columns: 1fr; }
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+}
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+.seg button {
+  border: none;
+  background: transparent;
+  color: var(--dim);
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.seg button.active { background: rgba(52,211,153,.18); color: var(--mint); }
+
+.field { margin-bottom: 13px; }
+.field label {
+  display: block;
+  font-size: 12.5px;
+  color: var(--dim);
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+input[type="text"], input[type="password"], select, textarea {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  color: var(--txt);
+  padding: 9px 11px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-family: inherit;
+}
+textarea { min-height: 92px; resize: vertical; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--txt);
+  cursor: pointer;
+  margin-right: 14px;
+}
+.chk input { accent-color: var(--mint); width: 15px; height: 15px; }
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.theme-btn {
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--dim);
+  border-radius: 9px;
+  padding: 8px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+.theme-btn.active { border-color: var(--mint); color: var(--mint); background: rgba(52,211,153,.14); }
+.swatch {
+  display: block;
+  height: 16px;
+  border-radius: 5px;
+  margin-bottom: 5px;
+  border: 1px solid rgba(255,255,255,.15);
+}
+
+.preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.preview-box {
+  background: #0d1424;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 460px;
+}
+#cardCanvas {
+  max-width: 100%;
+  max-height: 580px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 18px 46px rgba(0,0,0,.55);
+}
+.qr-meta {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--dim);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cta-box {
+  margin-top: 28px;
+  background: linear-gradient(135deg, rgba(96,165,250,.09), rgba(52,211,153,.09));
+  border: 1px solid rgba(52,211,153,.32);
+  border-radius: 16px;
+  padding: 20px 22px;
+}
+.cta-box h2 { margin: 0 0 6px; font-size: 17px; }
+.cta-box > p { margin: 0 0 14px; color: var(--dim); font-size: 13.5px; }
+.cta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.cta-item {
+  background: rgba(19,27,44,.92);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px;
+}
+.cta-item h3 { margin: 0 0 4px; font-size: 14.5px; }
+.cta-item p { margin: 0 0 8px; font-size: 12.5px; color: var(--dim); }
+.cta-tag { color: var(--amber); font-size: 12px; font-weight: 600; }
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #102a22;
+  color: var(--mint);
+  border: 1px solid rgba(52,211,153,.5);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all .2s ease;
+  z-index: 99;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+footer { margin-top: 24px; text-align: center; font-size: 13px; color: var(--dim); }
+@media print {
+  .topbar, .hero, aside.panel, .preview-head, .qr-meta, .cta-box, footer, .toast { display: none !important; }
+  body, .wrap, .panel, .preview-box { background: #fff !important; border: none !important; padding: 0 !important; margin: 0 !important; }
+  #cardCanvas { max-height: none !important; width: 100% !important; box-shadow: none !important; border-radius: 0 !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../">🧰 <span>Free No-Ads Tools</span> / <span data-i18n="navTitle">Wi-Fi 海报二维码</span></a>
+    <nav class="nav-links">
+      <a class="nav-btn" href="./image-compress-exif.html" data-i18n="tool1">🖼️ 图片压缩去EXIF</a>
+      <a class="nav-btn active" href="./wifi-qr-card.html" data-i18n="tool2">📶 Wi-Fi 海报二维码</a>
+      <a class="nav-btn" href="./json-csv-formatter.html" data-i18n="tool3">⚡ JSON/CSV 互转</a>
+      <a class="nav-btn" href="../zh/" data-i18n="zhHub">🇨🇳 中文专栏</a>
+      <button id="langToggle" class="nav-btn" type="button">EN / 中文</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <span class="badge" data-i18n="badge">100% 纯前端无外链算法 · 密码零上传 · 门店/民宿/家庭刚需</span>
+      <h1 data-i18n="h1">高颜值 Wi-Fi 扫码连网海报卡片 &amp; 万能高清二维码</h1>
+      <p class="sub" data-i18n="sub">内置纯 JS 标准 QR 码引擎，不依赖任何第三方接口。输入 Wi-Fi 名称与密码，实时渲染 4 套极简高颜值 A4 / 手机卡片，一键导出高清 PNG 或直接打印。</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button id="demoCafeBtn" class="btn" type="button" data-i18n="demoCafe">☕ 门店示例</button>
+      <button id="demoHomeBtn" class="btn btn-ghost" type="button" data-i18n="demoHome">🏠 家庭示例</button>
+    </div>
+  </section>
+
+  <div class="workspace">
+    <aside class="panel">
+      <div class="seg" role="tablist">
+        <button id="modeWifi" class="active" type="button" data-i18n="tabWifi">📶 Wi-Fi 连网海报</button>
+        <button id="modeAny" type="button" data-i18n="tabAny">🔗 万能高清二维码</button>
+      </div>
+
+      <div id="wifiFields">
+        <div class="field">
+          <label data-i18n="ssidLabel">Wi-Fi 名称 (SSID)</label>
+          <input id="ssid" type="text" value="AIGC_Studio_5G" placeholder="输入 Wi-Fi 名称">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label data-i18n="passLabel">Wi-Fi 密码</label>
+            <input id="password" type="text" value="Welcome2026!" placeholder="无密码可留空">
+          </div>
+          <div class="field">
+            <label data-i18n="encLabel">加密方式</label>
+            <select id="encryption">
+              <option value="WPA">WPA / WPA2 / WPA3</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">无密码 (Open)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="cardTitleLabel">海报主标题</label>
+          <input id="cardTitle" type="text" value="欢迎使用免费 Wi-Fi">
+        </div>
+        <div class="field">
+          <label data-i18n="cardSubLabel">底部提示语</label>
+          <input id="cardSub" type="text" value="打开手机相机扫码 · 免输密码 1 秒直连">
+        </div>
+        <div class="field">
+          <label data-i18n="themeLabel">海报视觉风格</label>
+          <div class="theme-grid">
+            <button class="theme-btn active" data-theme="minimal" type="button"><span class="swatch" style="background:#f8fafc;"></span><span data-i18n="thMin">极简白</span></button>
+            <button class="theme-btn" data-theme="cafe" type="button"><span class="swatch" style="background:#f6efe4;"></span><span data-i18n="thCafe">暖咖风</span></button>
+            <button class="theme-btn" data-theme="dark" type="button"><span class="swatch" style="background:#0f172a;"></span><span data-i18n="thDark">科技黑</span></button>
+            <button class="theme-btn" data-theme="mint" type="button"><span class="swatch" style="background:#ecfdf5;"></span><span data-i18n="thMint">薄荷绿</span></button>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label data-i18n="layoutLabel">导出画幅比例</label>
+            <select id="cardLayout">
+              <option value="mobile">手机竖版海报 (1080×1480)</option>
+              <option value="a4">A4 打印高清 (1240×1754)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="eccLabel">二维码容错率</label>
+            <select id="eccLevel">
+              <option value="M">M (15% 均衡推荐)</option>
+              <option value="Q">Q (25% 抗污损)</option>
+              <option value="H">H (30% 最高容错)</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:6px;">
+          <label class="chk"><input id="showPass" type="checkbox" checked> <span data-i18n="showPass">卡片明文显示密码</span></label>
+          <label class="chk"><input id="hiddenSsid" type="checkbox"> <span data-i18n="hiddenNet">隐藏网络</span></label>
+        </div>
+      </div>
+
+      <div id="anyFields" style="display:none;">
+        <div class="field">
+          <label data-i18n="anyTextLabel">网址 / 文本 / 联系方式</label>
+          <textarea id="anyText" placeholder="输入任意网址或文本...">https://aa8601213213.github.io/free-no-ads-tools-2026/</textarea>
+        </div>
+        <div class="field">
+          <label data-i18n="anyCaptionLabel">底部说明文字（可选）</label>
+          <input id="anyCaption" type="text" value="扫码直达 · 2026 免费无广告工具箱">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label data-i18n="fgLabel">二维码颜色</label>
+            <input id="fgColor" type="color" value="#0f172a" style="height:38px;padding:3px;">
+          </div>
+          <div class="field">
+            <label data-i18n="bgLabel">背景颜色</label>
+            <input id="bgColor" type="color" value="#ffffff" style="height:38px;padding:3px;">
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="qrSizeLabel">导出分辨率</label>
+          <select id="qrSize">
+            <option value="1024">1024 × 1024 px (高清推荐)</option>
+            <option value="1600">1600 × 1600 px (印刷级)</option>
+            <option value="640">640 × 640 px (轻量)</option>
+          </select>
+        </div>
+      </div>
+    </aside>
+
+    <main class="panel">
+      <div class="preview-head">
+        <strong data-i18n="previewTitle">✨ 实时高清卡片预览（微信 / iPhone / 安卓相机直扫）</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="downloadBtn" class="btn btn-primary" type="button" data-i18n="exportPng">⬇️ 导出高清 PNG</button>
+          <button id="printBtn" class="btn btn-ghost" type="button" data-i18n="printBtn">🖨️ 直接打印 A4</button>
+        </div>
+      </div>
+      <div class="preview-box">
+        <canvas id="cardCanvas" width="1080" height="1480"></canvas>
+      </div>
+      <div class="qr-meta">
+        <span id="qrInfo">ISO/IEC 18004 · 100% 本地实时渲染</span>
+        <span id="payloadPreview" style="font-family:monospace;color:var(--blue);word-break:break-all;"></span>
+      </div>
+    </main>
+  </div>
+
+  <section class="cta-box">
+    <h2 data-i18n="ctaTitle">🚀 觉得好用？顺手收藏本页，关注全平台持续领免费无广告神器</h2>
+    <p data-i18n="ctaSub">我们长期分享 100% 免费开源效率工具、纯本地小应用与电脑防踩坑实测：</p>
+    <div class="cta-grid">
+      <div class="cta-item">
+        <h3>🎬 快手号「网天下AIGC」</h3>
+        <p data-i18n="ctaKs">60 秒真实录屏，直击免费平替与效率神器。</p>
+        <span class="cta-tag">快手搜索关注：网天下AIGC</span>
+      </div>
+      <div class="cta-item">
+        <h3>📺 B站主页「网天下AIGC」</h3>
+        <p data-i18n="ctaBili">保姆级参数实测、电脑提速与开源软件合集。</p>
+        <a href="https://space.bilibili.com/105344475" target="_blank" rel="noopener">前往 B站主页 &rarr;</a>
+      </div>
+      <div class="cta-item">
+        <h3>▶️ 油管频道 (YouTube)</h3>
+        <p data-i18n="ctaYt">中英双语开源软件短视频与本地工具演示。</p>
+        <a href="https://www.youtube.com/channel/UC8QCqAvwz2f_v2i-WXO131w" target="_blank" rel="noopener">Subscribe on YouTube &rarr;</a>
+      </div>
+      <div class="cta-item">
+        <h3>𝕏 Twitter / X (@GDYJYNK)</h3>
+        <p data-i18n="ctaX">每日精选海外热门免费工具与本地离线技巧。</p>
+        <a href="https://x.com/GDYJYNK" target="_blank" rel="noopener">Follow @GDYJYNK &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="../">← 返回英文/全球版首页</a> · <a href="../zh/">中文神器专栏</a> · <a href="https://github.com/Aa8601213213/free-no-ads-tools-2026" target="_blank" rel="noopener">GitHub Open Source</a> · Zero-CDN Pure JS QR Encoder
+  </footer>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* ============================================================================
+ * Pure JavaScript ISO/IEC 18004 QR Code Generator (Byte Mode UTF-8, V1-V12)
+ * Zero external CDN / Zero dependencies
+ * ============================================================================ */
+const QRGen = (() => {
+  // ECC codewords per block & total blocks for Versions 1..12, Levels L(0), M(1), Q(2), H(3)
+  const ECC_PER_BLOCK = [
+    [-1, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24], // L
+    [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22], // M
+    [-1, 13, 22, 18, 26, 18, 24, 18, 22, 20, 24, 28, 26], // Q
+    [-1, 17, 28, 22, 16, 22, 28, 26, 26, 24, 28, 24, 28]  // H
+  ];
+  const NUM_BLOCKS = [
+    [-1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4], // L
+    [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8], // M
+    [-1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 8, 8, 10], // Q
+    [-1, 1, 1, 2, 4, 4, 4, 5, 6, 8, 8, 11, 11] // H
+  ];
+  const FORMAT_BITS = [1, 0, 3, 2]; // L=01, M=00, Q=11, H=10
+  const ALIGN_POS = [
+    [], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+    [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50], [6, 30, 54], [6, 32, 58]
+  ];
+
+  function getNumRawDataModules(ver) {
+    let result = (16 * ver + 128) * ver + 64;
+    if (ver >= 2) {
+      const numAlign = Math.floor(ver / 7) + 2;
+      result -= (25 * numAlign - 10) * numAlign - 55;
+      if (ver >= 7) result -= 36;
+    }
+    return result;
+  }
+
+  function getNumDataCodewords(ver, eclIdx) {
+    return Math.floor(getNumRawDataModules(ver) / 8) - ECC_PER_BLOCK[eclIdx][ver] * NUM_BLOCKS[eclIdx][ver];
+  }
+
+  function gfMul(x, y) {
+    let z = 0;
+    for (let i = 7; i >= 0; i--) {
+      z = (z << 1) ^ ((z >>> 7) * 0x11D);
+      z ^= ((y >>> i) & 1) * x;
+    }
+    return z;
+  }
+
+  function rsComputeDivisor(degree) {
+    const res = new Uint8Array(degree);
+    res[degree - 1] = 1;
+    let root = 1;
+    for (let i = 0; i < degree; i++) {
+      for (let j = 0; j < degree; j++) {
+        res[j] = gfMul(res[j], root);
+        if (j + 1 < degree) res[j] ^= res[j + 1];
+      }
+      root = gfMul(root, 0x02);
+    }
+    return res;
+  }
+
+  function rsComputeRemainder(data, divisor) {
+    const res = new Uint8Array(divisor.length);
+    for (const b of data) {
+      const factor = b ^ res[0];
+      res.copyWithin(0, 1);
+      res[res.length - 1] = 0;
+      for (let i = 0; i < divisor.length; i++) {
+        res[i] ^= gfMul(divisor[i], factor);
+      }
+    }
+    return res;
+  }
+
+  function encode(text, eccChar = 'M') {
+    const eclIdx = { L: 0, M: 1, Q: 2, H: 3 }[eccChar] ?? 1;
+    const bytes = Array.from(new TextEncoder().encode(text));
+
+    // Select smallest version 1..12 that fits byte mode payload
+    let ver = -1;
+    for (let v = 1; v <= 12; v++) {
+      const ccBits = v <= 9 ? 8 : 16;
+      const neededBits = 4 + ccBits + bytes.length * 8;
+      if (neededBits <= getNumDataCodewords(v, eclIdx) * 8) {
+        ver = v;
+        break;
+      }
+    }
+    if (ver === -1) throw new Error('Text too long for QR V1-V12');
+
+    // Build bit stream
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+    };
+    pushBits(0b0100, 4); // Byte mode
+    pushBits(bytes.length, ver <= 9 ? 8 : 16);
+    for (const b of bytes) pushBits(b, 8);
+
+    const dataCapBits = getNumDataCodewords(ver, eclIdx) * 8;
+    pushBits(0, Math.min(4, dataCapBits - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+    for (let padByte = 0xEC; bits.length < dataCapBits; padByte ^= (0xEC ^ 0x11)) {
+      pushBits(padByte, 8);
+    }
+
+    const dataCodewords = new Uint8Array(bits.length / 8);
+    for (let i = 0; i < bits.length; i++) {
+      dataCodewords[i >>> 3] |= bits[i] << (7 - (i & 7));
+    }
+
+    // Split into blocks and compute Reed-Solomon ECC
+    const numBlocks = NUM_BLOCKS[eclIdx][ver];
+    const blockEccLen = ECC_PER_BLOCK[eclIdx][ver];
+    const rawCodewords = Math.floor(getNumRawDataModules(ver) / 8);
+    const numShortBlocks = numBlocks - (rawCodewords % numBlocks);
+    const shortBlockLen = Math.floor(rawCodewords / numBlocks);
+    const rsDiv = rsComputeDivisor(blockEccLen);
+
+    const blocks = [];
+    let k = 0;
+    for (let i = 0; i < numBlocks; i++) {
+      const datLen = shortBlockLen - blockEccLen + (i < numShortBlocks ? 0 : 1);
+      const dat = dataCodewords.slice(k, k + datLen);
+      k += datLen;
+      const ecc = rsComputeRemainder(dat, rsDiv);
+      blocks.push({ dat, ecc });
+    }
+
+    const allCodewords = [];
+    const maxDatLen = shortBlockLen - blockEccLen + (numShortBlocks < numBlocks ? 1 : 0);
+    for (let i = 0; i < maxDatLen; i++) {
+      for (const b of blocks) if (i < b.dat.length) allCodewords.push(b.dat[i]);
+    }
+    for (let i = 0; i < blockEccLen; i++) {
+      for (const b of blocks) allCodewords.push(b.ecc[i]);
+    }
+
+    // Create module grid
+    const size = ver * 4 + 17;
+    const modules = Array.from({ length: size }, () => new Uint8Array(size));
+    const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+
+    const setFunc = (x, y, dark) => {
+      modules[y][x] = dark ? 1 : 0;
+      isFunc[y][x] = 1;
+    };
+
+    // Timing patterns
+    for (let i = 0; i < size; i++) {
+      setFunc(6, i, i % 2 === 0);
+      setFunc(i, 6, i % 2 === 0);
+    }
+
+    // Finder patterns
+    const drawFinder = (cx, cy) => {
+      for (let dy = -4; dy <= 4; dy++) {
+        for (let dx = -4; dx <= 4; dx++) {
+          const x = cx + dx, y = cy + dy;
+          if (x >= 0 && x < size && y >= 0 && y < size) {
+            const dist = Math.max(Math.abs(dx), Math.abs(dy));
+            setFunc(x, y, dist !== 2 && dist !== 4);
+          }
+        }
+      }
+    };
+    drawFinder(3, 3);
+    drawFinder(size - 4, 3);
+    drawFinder(3, size - 4);
+
+    // Alignment patterns
+    const align = ALIGN_POS[ver];
+    for (let i = 0; i < align.length; i++) {
+      for (let j = 0; j < align.length; j++) {
+        if ((i === 0 && j === 0) || (i === 0 && j === align.length - 1) || (i === align.length - 1 && j === 0)) continue;
+        const cx = align[i], cy = align[j];
+        for (let dy = -2; dy <= 2; dy++) {
+          for (let dx = -2; dx <= 2; dx++) {
+            setFunc(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+          }
+        }
+      }
+    }
+
+    // Reserve format & version areas
+    const drawFormat = (mask) => {
+      const data = (FORMAT_BITS[eclIdx] << 3) | mask;
+      let rem = data;
+      for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      const fbits = ((data << 10) | rem) ^ 0x5412;
+      for (let i = 0; i <= 5; i++) setFunc(8, i, (fbits >>> i) & 1);
+      setFunc(8, 7, (fbits >>> 6) & 1);
+      setFunc(8, 8, (fbits >>> 7) & 1);
+      setFunc(7, 8, (fbits >>> 8) & 1);
+      for (let i = 9; i < 15; i++) setFunc(14 - i, 8, (fbits >>> i) & 1);
+      for (let i = 0; i < 8; i++) setFunc(size - 1 - i, 8, (fbits >>> i) & 1);
+      for (let i = 8; i < 15; i++) setFunc(8, size - 15 + i, (fbits >>> i) & 1);
+      setFunc(8, size - 8, 1);
+    };
+    drawFormat(0);
+
+    if (ver >= 7) {
+      let rem = ver;
+      for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+      const vbits = (ver << 12) | rem;
+      for (let i = 0; i < 18; i++) {
+        const dark = (vbits >>> i) & 1;
+        const a = size - 11 + (i % 3);
+        const b = Math.floor(i / 3);
+        setFunc(a, b, dark);
+        setFunc(b, a, dark);
+      }
+    }
+
+    // Place data codewords in zigzag pattern
+    let bitIdx = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) {
+        for (let j = 0; j < 2; j++) {
+          const x = right - j;
+          const upward = ((right + 1) & 2) === 0;
+          const y = upward ? size - 1 - vert : vert;
+          if (!isFunc[y][x] && bitIdx < allCodewords.length * 8) {
+            modules[y][x] = (allCodewords[bitIdx >>> 3] >>> (7 - (bitIdx & 7))) & 1;
+            bitIdx++;
+          }
+        }
+      }
+    }
+
+    // Apply & score all 8 masks
+    const applyMask = (m) => {
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          if (isFunc[y][x]) continue;
+          let inv = false;
+          switch (m) {
+            case 0: inv = (x + y) % 2 === 0; break;
+            case 1: inv = y % 2 === 0; break;
+            case 2: inv = x % 3 === 0; break;
+            case 3: inv = (x + y) % 3 === 0; break;
+            case 4: inv = (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; break;
+            case 5: inv = (x * y) % 2 + (x * y) % 3 === 0; break;
+            case 6: inv = ((x * y) % 2 + (x * y) % 3) % 2 === 0; break;
+            case 7: inv = ((x + y) % 2 + (x * y) % 3) % 2 === 0; break;
+          }
+          if (inv) modules[y][x] ^= 1;
+        }
+      }
+    };
+
+    const penaltyScore = () => {
+      let score = 0;
+      for (let y = 0; y < size; y++) {
+        let run = 1;
+        for (let x = 1; x < size; x++) {
+          if (modules[y][x] === modules[y][x - 1]) {
+            run++;
+            if (run === 5) score += 3;
+            else if (run > 5) score += 1;
+          } else run = 1;
+        }
+      }
+      for (let x = 0; x < size; x++) {
+        let run = 1;
+        for (let y = 1; y < size; y++) {
+          if (modules[y][x] === modules[y - 1][x]) {
+            run++;
+            if (run === 5) score += 3;
+            else if (run > 5) score += 1;
+          } else run = 1;
+        }
+      }
+      for (let y = 0; y < size - 1; y++) {
+        for (let x = 0; x < size - 1; x++) {
+          const c = modules[y][x];
+          if (c === modules[y][x + 1] && c === modules[y + 1][x] && c === modules[y + 1][x + 1]) score += 3;
+        }
+      }
+      let dark = 0;
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) dark += modules[y][x];
+      const total = size * size;
+      const kBal = Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1;
+      score += Math.max(0, kBal) * 10;
+      return score;
+    };
+
+    let bestMask = 0, minScore = Infinity;
+    for (let m = 0; m < 8; m++) {
+      applyMask(m);
+      drawFormat(m);
+      const sc = penaltyScore();
+      if (sc < minScore) { minScore = sc; bestMask = m; }
+      applyMask(m);
+    }
+    applyMask(bestMask);
+    drawFormat(bestMask);
+
+    return { size, version: ver, modules };
+  }
+
+  return { encode };
+})();
+
+/* ============================================================================
+ * UI & Poster Card Renderer
+ * ============================================================================ */
+const I18N = {
+  zh: {
+    navTitle: 'Wi-Fi 海报二维码',
+    tool1: '🖼️ 图片压缩去EXIF',
+    tool2: '📶 Wi-Fi 海报二维码',
+    tool3: '⚡ JSON/CSV 互转',
+    zhHub: '🇨🇳 中文专栏',
+    badge: '100% 纯前端无外链算法 · 密码零上传 · 门店/民宿/家庭刚需',
+    h1: '高颜值 Wi-Fi 扫码连网海报卡片 & 万能高清二维码',
+    sub: '内置纯 JS 标准 QR 码引擎，不依赖任何第三方接口。输入 Wi-Fi 名称与密码，实时渲染 4 套极简高颜值 A4 / 手机卡片，一键导出高清 PNG 或直接打印。',
+    demoCafe: '☕ 门店示例',
+    demoHome: '🏠 家庭示例',
+    tabWifi: '📶 Wi-Fi 连网海报',
+    tabAny: '🔗 万能高清二维码',
+    ssidLabel: 'Wi-Fi 名称 (SSID)',
+    passLabel: 'Wi-Fi 密码',
+    encLabel: '加密方式',
+    cardTitleLabel: '海报主标题',
+    cardSubLabel: '底部提示语',
+    themeLabel: '海报视觉风格',
+    thMin: '极简白',
+    thCafe: '暖咖风',
+    thDark: '科技黑',
+    thMint: '薄荷绿',
+    layoutLabel: '导出画幅比例',
+    eccLabel: '二维码容错率',
+    showPass: '卡片明文显示密码',
+    hiddenNet: '隐藏网络',
+    anyTextLabel: '网址 / 文本 / 联系方式',
+    anyCaptionLabel: '底部说明文字（可选）',
+    fgLabel: '二维码颜色',
+    bgLabel: '背景颜色',
+    qrSizeLabel: '导出分辨率',
+    previewTitle: '✨ 实时高清卡片预览（微信 / iPhone / 安卓相机直扫）',
+    exportPng: '⬇️ 导出高清 PNG',
+    printBtn: '🖨️ 直接打印 A4',
+    ctaTitle: '🚀 觉得好用？顺手收藏本页，关注全平台持续领免费无广告神器',
+    ctaSub: '我们长期分享 100% 免费开源效率工具、纯本地小应用与电脑防踩坑实测：',
+    ctaKs: '60 秒真实录屏，直击免费平替与效率神器。',
+    ctaBili: '保姆级参数实测、电脑提速与开源软件合集。',
+    ctaYt: '中英双语开源软件短视频与本地工具演示。',
+    ctaX: '每日精选海外热门免费工具与本地离线技巧。'
+  },
+  en: {
+    navTitle: 'Wi-Fi QR Card Maker',
+    tool1: '🖼️ Image Compress & EXIF',
+    tool2: '📶 Wi-Fi QR Card',
+    tool3: '⚡ JSON/CSV Tool',
+    zhHub: '🇨🇳 CN Guides',
+    badge: '100% Pure Local QR Engine · Zero External CDN · Password Never Uploaded',
+    h1: 'Wi-Fi QR Poster Card & Universal HD QR Code Generator',
+    sub: 'Built-in standard ISO/IEC 18004 QR encoder runs completely offline. Create clean printable A4 or mobile Wi-Fi cards for cafes, Airbnb, and homes in 1 second.',
+    demoCafe: '☕ Cafe Demo',
+    demoHome: '🏠 Home Demo',
+    tabWifi: '📶 Wi-Fi Poster Card',
+    tabAny: '🔗 Universal HD QR',
+    ssidLabel: 'Network Name (SSID)',
+    passLabel: 'Password',
+    encLabel: 'Encryption',
+    cardTitleLabel: 'Card Headline',
+    cardSubLabel: 'Footer Hint',
+    themeLabel: 'Poster Theme',
+    thMin: 'Minimal',
+    thCafe: 'Warm Cafe',
+    thDark: 'Midnight',
+    thMint: 'Fresh Mint',
+    layoutLabel: 'Canvas Size',
+    eccLabel: 'Error Correction',
+    showPass: 'Show password text on card',
+    hiddenNet: 'Hidden SSID',
+    anyTextLabel: 'URL / Text / Contact',
+    anyCaptionLabel: 'Bottom Caption (optional)',
+    fgLabel: 'QR Foreground',
+    bgLabel: 'Background',
+    qrSizeLabel: 'Export Resolution',
+    previewTitle: '✨ Live HD Preview (iPhone & Android Camera Ready)',
+    exportPng: '⬇️ Export HD PNG',
+    printBtn: '🖨️ Print A4',
+    ctaTitle: '🚀 Bookmark this tool & follow for more free ad-free utilities',
+    ctaSub: 'We share 100% free open-source alternatives, local web utilities, and hands-on guides:',
+    ctaKs: '60-second screen-recorded demos of free ad-free tools.',
+    ctaBili: 'Deep tutorials, benchmarks, and PC optimization guides.',
+    ctaYt: 'Bilingual open-source tool demos and quick walkthroughs.',
+    ctaX: 'Daily curated free local tools and productivity tips.'
+  }
+};
+
+const THEMES = {
+  minimal: { bg: '#ffffff', card: '#f8fafc', border: '#e2e8f0', accent: '#0f172a', title: '#0f172a', sub: '#64748b', qrFg: '#0f172a', qrBg: '#ffffff', badgeBg: '#e2e8f0', badgeTxt: '#0f172a' },
+  cafe:    { bg: '#f6efe4', card: '#fffbf5', border: '#e5d5be', accent: '#92400e', title: '#451a03', sub: '#785a3a', qrFg: '#3b1d0a', qrBg: '#ffffff', badgeBg: '#fde68a', badgeTxt: '#78350f' },
+  dark:    { bg: '#0b101b', card: '#131b2c', border: '#253452', accent: '#34d399', title: '#f1f5f9', sub: '#94a3b8', qrFg: '#0f172a', qrBg: '#ffffff', badgeBg: '#102a22', badgeTxt: '#34d399' },
+  mint:    { bg: '#ecfdf5', card: '#ffffff', border: '#a7f3d0', accent: '#059669', title: '#064e3b', sub: '#047857', qrFg: '#064e3b', qrBg: '#ffffff', badgeBg: '#d1fae5', badgeTxt: '#065f46' }
+};
+
+let lang = 'zh';
+let mode = 'wifi';
+let activeTheme = 'minimal';
+const canvas = document.getElementById('cardCanvas');
+const ctx = canvas.getContext('2d');
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._tm);
+  showToast._tm = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function applyLang() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (I18N[lang][k]) el.textContent = I18N[lang][k];
+  });
+}
+document.getElementById('langToggle').addEventListener('click', () => {
+  lang = lang === 'zh' ? 'en' : 'zh';
+  applyLang();
+});
+
+function escapeWifi(s) {
+  return String(s).replace(/([\\;,:"])/g, '\\$1');
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawWifiIcon(ctx, cx, cy, r, color) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = r * 0.14;
+  ctx.lineCap = 'round';
+  [0.95, 0.65, 0.36].forEach(scale => {
+    ctx.beginPath();
+    ctx.arc(cx, cy + r * 0.25, r * scale, -Math.PI * 0.78, -Math.PI * 0.22);
+    ctx.stroke();
+  });
+  ctx.beginPath();
+  ctx.arc(cx, cy + r * 0.25, r * 0.11, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawQrMatrix(ctx, qr, x, y, boxSize, fg, bg) {
+  ctx.fillStyle = bg;
+  ctx.fillRect(x, y, boxSize, boxSize);
+  const quiet = 2;
+  const total = qr.size + quiet * 2;
+  const cell = boxSize / total;
+  ctx.fillStyle = fg;
+  for (let r = 0; r < qr.size; r++) {
+    for (let c = 0; c < qr.size; c++) {
+      if (qr.modules[r][c]) {
+        const px = Math.floor(x + (c + quiet) * cell);
+        const py = Math.floor(y + (r + quiet) * cell);
+        const pw = Math.ceil(x + (c + quiet + 1) * cell) - px;
+        const ph = Math.ceil(y + (r + quiet + 1) * cell) - py;
+        ctx.fillRect(px, py, pw, ph);
+      }
+    }
+  }
+}
+
+function renderCard() {
+  try {
+    if (mode === 'wifi') {
+      const layout = document.getElementById('cardLayout').value;
+      const W = layout === 'a4' ? 1240 : 1080;
+      const H = layout === 'a4' ? 1754 : 1480;
+      canvas.width = W;
+      canvas.height = H;
+
+      const ssid = document.getElementById('ssid').value.trim() || 'Free_WiFi';
+      const enc = document.getElementById('encryption').value;
+      const pass = enc === 'nopass' ? '' : document.getElementById('password').value;
+      const hidden = document.getElementById('hiddenSsid').checked;
+      const title = document.getElementById('cardTitle').value.trim() || 'FREE WI-FI';
+      const sub = document.getElementById('cardSub').value.trim();
+      const showPass = document.getElementById('showPass').checked;
+      const ecc = document.getElementById('eccLevel').value;
+      const T = THEMES[activeTheme];
+
+      const payload = `WIFI:T:${enc};S:${escapeWifi(ssid)};P:${escapeWifi(pass)};H:${hidden ? 'true' : 'false'};;`;
+      const qr = QRGen.encode(payload, ecc);
+
+      // Background
+      ctx.fillStyle = T.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Outer frame card
+      const pad = Math.round(W * 0.065);
+      roundRect(ctx, pad, pad, W - pad * 2, H - pad * 2, 42);
+      ctx.fillStyle = T.card;
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = T.border;
+      ctx.stroke();
+
+      // Top Wi-Fi emblem
+      const iconY = Math.round(H * 0.165);
+      ctx.beginPath();
+      ctx.arc(W / 2, iconY, 64, 0, Math.PI * 2);
+      ctx.fillStyle = T.badgeBg;
+      ctx.fill();
+      drawWifiIcon(ctx, W / 2, iconY + 6, 42, T.accent);
+
+      // Title
+      ctx.fillStyle = T.title;
+      ctx.font = `700 ${Math.round(W * 0.056)}px "PingFang SC","Microsoft YaHei",-apple-system,sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText(title, W / 2, Math.round(H * 0.255));
+
+      // QR container box
+      const qrBox = Math.round(W * 0.56);
+      const qrX = Math.round((W - qrBox) / 2);
+      const qrY = Math.round(H * 0.30);
+      roundRect(ctx, qrX - 24, qrY - 24, qrBox + 48, qrBox + 48, 30);
+      ctx.fillStyle = T.qrBg;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = T.border;
+      ctx.stroke();
+
+      drawQrMatrix(ctx, qr, qrX, qrY, qrBox, T.qrFg, T.qrBg);
+
+      // Network credentials pill box
+      const infoY = qrY + qrBox + 68;
+      const infoW = Math.round(W * 0.72);
+      const infoH = showPass && enc !== 'nopass' ? 168 : 102;
+      roundRect(ctx, (W - infoW) / 2, infoY, infoW, infoH, 24);
+      ctx.fillStyle = T.badgeBg;
+      ctx.fill();
+
+      ctx.fillStyle = T.sub;
+      ctx.font = `600 ${Math.round(W * 0.025)}px -apple-system,sans-serif`;
+      ctx.fillText('WI-FI NETWORK (SSID)', W / 2, infoY + 40);
+      ctx.fillStyle = T.badgeTxt;
+      ctx.font = `700 ${Math.round(W * 0.038)}px ui-monospace,Menlo,Consolas,monospace`;
+      ctx.fillText(ssid, W / 2, infoY + 84);
+
+      if (showPass && enc !== 'nopass') {
+        ctx.fillStyle = T.sub;
+        ctx.font = `600 ${Math.round(W * 0.024)}px -apple-system,sans-serif`;
+        ctx.fillText('PASSWORD', W / 2, infoY + 122);
+        ctx.fillStyle = T.title;
+        ctx.font = `700 ${Math.round(W * 0.034)}px ui-monospace,Menlo,Consolas,monospace`;
+        ctx.fillText(pass || '(None)', W / 2, infoY + 154);
+      }
+
+      // Subtitle footer
+      ctx.fillStyle = T.sub;
+      ctx.font = `500 ${Math.round(W * 0.029)}px "PingFang SC","Microsoft YaHei",-apple-system,sans-serif`;
+      ctx.fillText(sub, W / 2, H - pad - 48);
+
+      document.getElementById('qrInfo').textContent = `QR v${qr.version} (${qr.size}×${qr.size}) · ECC ${ecc} · ${W}×${H}px`;
+      document.getElementById('payloadPreview').textContent = payload;
+    } else {
+      const sz = parseInt(document.getElementById('qrSize').value, 10) || 1024;
+      const caption = document.getElementById('anyCaption').value.trim();
+      const extraH = caption ? Math.round(sz * 0.14) : 0;
+      canvas.width = sz;
+      canvas.height = sz + extraH;
+
+      const text = document.getElementById('anyText').value.trim() || 'https://aa8601213213.github.io/free-no-ads-tools-2026/';
+      const fg = document.getElementById('fgColor').value;
+      const bg = document.getElementById('bgColor').value;
+      const qr = QRGen.encode(text, 'M');
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const pad = Math.round(sz * 0.06);
+      drawQrMatrix(ctx, qr, pad, pad, sz - pad * 2, fg, bg);
+
+      if (caption) {
+        ctx.fillStyle = fg;
+        ctx.textAlign = 'center';
+        ctx.font = `600 ${Math.round(sz * 0.042)}px "PingFang SC","Microsoft YaHei",-apple-system,sans-serif`;
+        ctx.fillText(caption, sz / 2, sz + Math.round(extraH * 0.56));
+      }
+
+      document.getElementById('qrInfo').textContent = `QR v${qr.version} (${qr.size}×${qr.size}) · ECC M · ${canvas.width}×${canvas.height}px`;
+      document.getElementById('payloadPreview').textContent = text.slice(0, 90) + (text.length > 90 ? '...' : '');
+    }
+  } catch (err) {
+    document.getElementById('qrInfo').textContent = '⚠️ ' + err.message;
+  }
+}
+
+// Mode switch
+document.getElementById('modeWifi').addEventListener('click', () => {
+  mode = 'wifi';
+  document.getElementById('modeWifi').classList.add('active');
+  document.getElementById('modeAny').classList.remove('active');
+  document.getElementById('wifiFields').style.display = '';
+  document.getElementById('anyFields').style.display = 'none';
+  renderCard();
+});
+document.getElementById('modeAny').addEventListener('click', () => {
+  mode = 'any';
+  document.getElementById('modeAny').classList.add('active');
+  document.getElementById('modeWifi').classList.remove('active');
+  document.getElementById('wifiFields').style.display = 'none';
+  document.getElementById('anyFields').style.display = '';
+  renderCard();
+});
+
+// Theme buttons
+document.querySelectorAll('.theme-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeTheme = btn.dataset.theme;
+    renderCard();
+  });
+});
+
+// Demos
+document.getElementById('demoCafeBtn').addEventListener('click', () => {
+  document.getElementById('modeWifi').click();
+  document.getElementById('ssid').value = 'CoffeeHouse_5G_VIP';
+  document.getElementById('password').value = 'Latte2026';
+  document.getElementById('encryption').value = 'WPA';
+  document.getElementById('cardTitle').value = '欢迎光临 · 免费高速 Wi-Fi';
+  document.getElementById('cardSub').value = '打开相机扫码 1 秒连网 · 祝您用餐愉快';
+  document.querySelector('[data-theme="cafe"]').click();
+  showToast(lang === 'zh' ? '已切换至暖咖门店海报模板' : 'Cafe preset applied');
+});
+document.getElementById('demoHomeBtn').addEventListener('click', () => {
+  document.getElementById('modeWifi').click();
+  document.getElementById('ssid').value = 'SweetHome_Guest';
+  document.getElementById('password').value = 'Home88886666';
+  document.getElementById('encryption').value = 'WPA';
+  document.getElementById('cardTitle').value = '欢迎回家 · 访客 Wi-Fi';
+  document.getElementById('cardSub').value = '手机扫一扫直接连网，无需手输密码';
+  document.querySelector('[data-theme="mint"]').click();
+  showToast(lang === 'zh' ? '已切换至薄荷家庭访客模板' : 'Home preset applied');
+});
+
+// Live bindings
+['ssid', 'password', 'encryption', 'cardTitle', 'cardSub', 'cardLayout', 'eccLevel', 'showPass', 'hiddenSsid', 'anyText', 'anyCaption', 'fgColor', 'bgColor', 'qrSize']
+  .forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', renderCard);
+    el.addEventListener('change', renderCard);
+  });
+
+document.getElementById('downloadBtn').addEventListener('click', () => {
+  const a = document.createElement('a');
+  const fname = mode === 'wifi'
+    ? `wifi-card-${(document.getElementById('ssid').value || 'wifi').replace(/[^a-zA-Z0-9_-]/g, '_')}.png`
+    : 'hd-qrcode.png';
+  a.download = fname;
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+  showToast(lang === 'zh' ? '已导出高清 PNG 卡片' : 'HD PNG exported');
+});
+
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+applyLang();
+renderCard();
+</script>
+</body>
+</html>
