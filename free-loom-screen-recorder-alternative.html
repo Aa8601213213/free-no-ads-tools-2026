@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 免费替代 Loom Pro 与 Bandicam：OBS Studio 零水印 60fps 录屏全攻略 | Free Loom &amp; Bandicam Alternative</title>
+<meta name="description" content="Loom 免费版限制 5 分钟、Bandicam 顶部自带大水印、国产录屏会员按月扣费？用开源行业标准 OBS Studio 5 分钟配好高清晰度低体积录屏参数，附降噪与防黑屏 FAQ。">
+<meta name="keywords" content="Loom 免费替代,免费无水印录屏软件,OBS Studio 录屏设置,Bandicam 平替,free Loom alternative,free screen recorder no watermark">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aa8601213213.github.io/free-no-ads-tools-2026/free-loom-screen-recorder-alternative.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="2026 Free No-Ads Tools">
+<meta property="og:title" content="2026 免费替代 Loom Pro 与 Bandicam：OBS Studio 零水印 60fps 录屏全攻略 | Free Loom &amp; Bandicam Alternative">
+<meta property="og:description" content="Loom 免费版限制 5 分钟、Bandicam 顶部自带大水印、国产录屏会员按月扣费？用开源行业标准 OBS Studio 5 分钟配好高清晰度低体积录屏参数，附降噪与防黑屏 FAQ。">
+<meta property="og:url" content="https://aa8601213213.github.io/free-no-ads-tools-2026/free-loom-screen-recorder-alternative.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 免费替代 Loom Pro 与 Bandicam：OBS Studio 零水印 60fps 录屏全攻略 | Free Loom &amp; Bandicam Alternative">
+<meta name="twitter:description" content="Loom 免费版限制 5 分钟、Bandicam 顶部自带大水印、国产录屏会员按月扣费？用开源行业标准 OBS Studio 5 分钟配好高清晰度低体积录屏参数，附降噪与防黑屏 FAQ。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "OBS 录屏会不会很吃电脑配置？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。只要在「设置 → 输出 → 视频编码器」里选择显卡硬件编码（NVIDIA 选 NVENC，AMD 选 AMF，核显选 QuickSync QSV），CPU 占用通常不到 5%，普通轻薄本也能流畅录 1080p 60fps。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么强烈建议先录 MKV 再自动转 MP4？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "直接录 MP4 如果中途遇到蓝屏、断电或软件闪退，整个视频文件会因缺少文件尾索引而彻底无法播放；录 MKV 则随时可保底恢复，勾选自动封装后既安全又不耽误剪辑。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "OBS 能像 Loom 一样只录单个浏览器标签页而不暴露桌面吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "完全可以。添加来源时选择「窗口采集」并锁定特定浏览器或软件窗口，即使你中途切换微信或弹窗也不会被录进画面。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "录出来的视频体积偏大怎么快速压缩发微信？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "直接把 OBS 生成的 MP4 拖入同站推荐的开源工具 HandBrake，选 `Fast 1080p30` 预设一键转码，通常能把体积缩小 60%–80% 且肉眼几乎看不出画质损失。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "2026 免费无广告神器清单",
+      "item": "https://aa8601213213.github.io/free-no-ads-tools-2026/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Loom / Bandicam 免费平替",
+      "item": "https://aa8601213213.github.io/free-no-ads-tools-2026/free-loom-screen-recorder-alternative.html"
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --bg: #0b101b;
+  --surface: #131b2c;
+  --surface2: #19243a;
+  --line: #253452;
+  --txt: #e9effa;
+  --dim: #95a7c4;
+  --mint: #34d399;
+  --blue: #60a5fa;
+  --amber: #fbbf24;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--txt);
+  font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+}
+a { color: var(--mint); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(11,16,27,.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand { font-weight: 700; color: var(--txt); font-size: 14px; }
+.brand span { color: var(--mint); }
+.nav-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+.nav-links a { color: var(--dim); }
+.nav-links a:hover { color: var(--mint); text-decoration: none; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 26px 20px 68px; }
+.crumb { font-size: 13px; color: var(--dim); margin-bottom: 16px; }
+.hero {
+  background: linear-gradient(135deg, rgba(52,211,153,.11), rgba(96,165,250,.08));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 24px;
+  margin-bottom: 22px;
+}
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mint);
+  background: rgba(52,211,153,.14);
+  border: 1px solid rgba(52,211,153,.35);
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+h1 { margin: 0 0 10px; font-size: 27px; line-height: 1.32; }
+.sub { margin: 0 0 18px; color: var(--dim); font-size: 15px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn-primary {
+  display: inline-block;
+  background: var(--mint);
+  color: #062117;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.btn-primary:hover { filter: brightness(1.06); text-decoration: none; }
+.btn-ghost {
+  display: inline-block;
+  background: var(--surface);
+  color: var(--txt);
+  border: 1px solid var(--line);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.btn-ghost:hover { border-color: var(--mint); color: var(--mint); text-decoration: none; }
+.verdict {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--mint);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 26px;
+}
+.verdict-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber);
+  letter-spacing: .04em;
+  margin-bottom: 6px;
+}
+.verdict p { margin: 0; font-size: 14.5px; }
+section.block {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 22px;
+}
+section.block h2 { margin: 0 0 14px; font-size: 20px; line-height: 1.35; }
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+  font-size: 14px;
+}
+th, td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--surface2);
+  color: var(--txt);
+  font-weight: 700;
+}
+td.dim-col { color: var(--blue); font-weight: 600; white-space: nowrap; }
+td.win-col { color: var(--mint); background: rgba(52,211,153,.06); font-weight: 600; }
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.step-card {
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+.step-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mint);
+  letter-spacing: .08em;
+  margin-bottom: 6px;
+}
+.step-card h3 { margin: 0 0 8px; font-size: 15.5px; }
+.step-card p { margin: 0; color: var(--dim); font-size: 13.5px; }
+.tips-list { margin: 0; padding-left: 20px; }
+.tips-list li { margin-bottom: 10px; color: var(--txt); font-size: 14px; }
+.tips-list li:last-child { margin-bottom: 0; }
+.faq-item {
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--txt);
+}
+.faq-item p { margin: 10px 0 0; color: var(--dim); font-size: 14px; }
+.rel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+.rel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  color: var(--txt);
+  transition: border-color .15s ease, transform .15s ease;
+}
+.rel-card:hover { border-color: var(--mint); transform: translateY(-2px); text-decoration: none; }
+.rel-cat { font-size: 11px; color: var(--blue); font-weight: 600; }
+.rel-card strong { font-size: 15px; color: var(--mint); }
+.rel-card span:last-child { font-size: 13px; color: var(--dim); }
+.cta-box {
+  background: linear-gradient(135deg, rgba(96,165,250,.10), rgba(52,211,153,.10));
+  border: 1px solid rgba(52,211,153,.35);
+  border-radius: 16px;
+  padding: 22px;
+}
+.cta-box h2 { margin: 0 0 8px; font-size: 19px; }
+.cta-box > p { margin: 0 0 16px; color: var(--dim); font-size: 14px; }
+.cta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.cta-item {
+  background: rgba(19,27,44,.9);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+}
+.cta-item h3 { margin: 0 0 6px; font-size: 15px; }
+.cta-item p { margin: 0 0 10px; font-size: 13px; color: var(--dim); }
+footer { margin-top: 28px; text-align: center; font-size: 13px; color: var(--dim); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./">← 返回首页 · <span>2026 免费无广告神器清单</span></a>
+    <nav class="nav-links" aria-label="页内导航">
+      <a href="#compare">核心对比表</a>
+      <a href="#steps">实操步骤</a>
+      <a href="#tips">避坑要点</a>
+      <a href="#faq">常见问题</a>
+      <a href="https://aa8601213213.github.io/offline-pro-tools/" target="_blank" rel="noopener">免费离线试用台 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="crumb"><a href="./">首页</a> / 影音录屏 / Loom / Bandicam 免费平替</div>
+
+  <section class="hero">
+    <span class="badge">开源行业标杆 · 0 水印 · 不限时长 · 硬件加速</span>
+    <h1>2026 告别 Loom 5 分钟限制与 Bandicam 水印：OBS Studio 永久免费高清录屏方案</h1>
+    <p class="sub">开源、零水印、不限录制时长，支持画中画摄像头、系统声+麦克风分轨降噪与 GPU 硬件加速，录 2 小时也不卡顿。</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://obsproject.com/" target="_blank" rel="noopener">前往 OBS Studio 官网 &rarr;</a>
+      <a class="btn-ghost" href="./">查看全部 12 款免费神器清单</a>
+    </div>
+  </section>
+
+  <div class="verdict">
+    <div class="verdict-label">⚡ 一句话结论 | TL;DR VERDICT</div>
+    <p>无论你是录教程、做产品演示、录网课还是录游戏，OBS Studio 都是全球公认的终极免费方案：无水印、无时长限制、完全本地离线保存不上传隐私，搭配硬件编码几乎不吃 CPU。</p>
+  </div>
+
+  <section id="compare" class="block">
+    <h2>📊 OBS Studio vs Loom Pro / Bandicam / 付费录屏 深度对比</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>对比维度</th><th>OBS Studio（推荐）</th><th>Loom 免费版</th><th>Bandicam 免费版</th></tr></thead>
+        <tbody><tr><td class="dim-col">录制时长限制</td><td class="win-col">✓ 无任何限制（取决于硬盘空间）</td><td>单条视频限 5 分钟（共限 25 条）</td><td>单条限 10 分钟</td></tr><tr><td class="dim-col">画面水印</td><td class="win-col">✓ 完全 0 水印</td><td>无水印但带平台跳转页</td><td>顶部强行叠加 Bandicam 大水印</td></tr><tr><td class="dim-col">最高画质与帧率</td><td class="win-col">✓ 4K 60fps+ / 无损级自定义码率</td><td>免费版限制 720p</td><td>受限且输出体积偏大</td></tr><tr><td class="dim-col">分轨录音与降噪</td><td class="win-col">✓ 原生支持多音轨 + RNNoise 免费 AI 降噪</td><td>基础单轨</td><td>基础双轨</td></tr><tr><td class="dim-col">硬件加速编码</td><td class="win-col">✓ 支持 NVENC / AMD AMF / Intel QSV</td><td>纯浏览器/云端转码</td><td>支持硬件编码</td></tr><tr><td class="dim-col">隐私与费用</td><td class="win-col">✓ GPLv2 开源永久免费 · 100% 本地落盘</td><td>升级 Business 约 $15/月</td><td>买断约 $39.95 起</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="steps" class="block">
+    <h2>🛠️ 4 步快速上手实操指南</h2>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">STEP 01</div><h3>跑完首次向导：选择「仅优化录制」</h3><p>在 obsproject.com 安装后启动，自动配置向导选择「仅针对录制进行优化，我将不会推流」，OBS 会自动检测你的显卡并匹配最佳分辨率与帧率。</p></div><div class="step-card"><div class="step-num">STEP 02</div><h3>把输出格式改为 MKV 并开启自动转 MP4</h3><p>进入「设置 → 输出 → 录像」，将录像格式设为 `mkv`（断电或死机也不会损坏已录视频），再在「高级 → 录像」勾选「自动封装为 mp4」，停止录制后 1 秒自动生成兼容剪映/PR 的 MP4。</p></div><div class="step-card"><div class="step-num">STEP 03</div><h3>添加采集源与画中画摄像头</h3><p>底部「来源」点击 `+` 添加「显示器采集」（或「窗口采集」保护桌面隐私）；需要像 Loom 一样露脸讲解时，再点 `+` 添加「视频采集设备」拖到右下角。</p></div><div class="step-card"><div class="step-num">STEP 04</div><h3>给麦克风开启免费 AI 降噪（RNNoise）</h3><p>在混音器麦克风右侧点击齿轮 →「滤镜」→ 添加「噪声抑制」，方法选 `RNNoise（质量更好）`，空调声和键盘敲击声瞬间消失。</p></div>
+    </div>
+  </section>
+
+  <section id="tips" class="block">
+    <h2>💡 实测进阶技巧与避坑要点</h2>
+    <ul class="tips-list">
+      <li>录教程建议码率控制选 `CQP`（恒定质量），CQ 级别设为 `20–22`：画面静止时极省空间，画面滚动时文字依然锐利不糊。</li><li>想要像 Loom 一样录完立刻生成网页链接发给同事？用 OBS 录完直接把生成的 MP4 拖进 Wormhole，10 秒搞定且无 5 分钟限制。</li><li>笔记本双显卡用户若遇到「显示器采集黑屏」，在采集源属性里将采集方式从「自动」改为「Windows 10 (1903 及以上)」即可秒解决。</li>
+    </ul>
+  </section>
+
+  <section id="faq" class="block">
+    <h2>❓ 常见问题解答（FAQ）</h2>
+    <details class="faq-item" open><summary>OBS 录屏会不会很吃电脑配置？</summary><p>不会。只要在「设置 → 输出 → 视频编码器」里选择显卡硬件编码（NVIDIA 选 NVENC，AMD 选 AMF，核显选 QuickSync QSV），CPU 占用通常不到 5%，普通轻薄本也能流畅录 1080p 60fps。</p></details><details class="faq-item"><summary>为什么强烈建议先录 MKV 再自动转 MP4？</summary><p>直接录 MP4 如果中途遇到蓝屏、断电或软件闪退，整个视频文件会因缺少文件尾索引而彻底无法播放；录 MKV 则随时可保底恢复，勾选自动封装后既安全又不耽误剪辑。</p></details><details class="faq-item"><summary>OBS 能像 Loom 一样只录单个浏览器标签页而不暴露桌面吗？</summary><p>完全可以。添加来源时选择「窗口采集」并锁定特定浏览器或软件窗口，即使你中途切换微信或弹窗也不会被录进画面。</p></details><details class="faq-item"><summary>录出来的视频体积偏大怎么快速压缩发微信？</summary><p>直接把 OBS 生成的 MP4 拖入同站推荐的开源工具 HandBrake，选 `Fast 1080p30` 预设一键转码，通常能把体积缩小 60%–80% 且肉眼几乎看不出画质损失。</p></details>
+  </section>
+
+  <section class="block">
+    <h2>🔗 更多高性价比免费平替对比</h2>
+    <div class="rel-grid">
+      <a class="rel-card" href="./free-video-compressor-handbrake.html"><span class="rel-cat">影音压缩</span><strong>付费视频压缩/转换平替</strong><span>HandBrake：开源零水印、肉眼无损直降 70% 体积与批量队列</span></a><a class="rel-card" href="./free-wetransfer-10gb-alternative.html"><span class="rel-cat">文件传输</span><strong>WeTransfer / 限速网盘平替</strong><span>Wormhole：免注册 10GB 加密传输、边传边下与 24h 自动销毁</span></a><a class="rel-card" href="./free-teamviewer-alternative-rustdesk.html"><span class="rel-cat">远程控制</span><strong>TeamViewer / 向日葵平替</strong><span>RustDesk：Rust 开源远控、不误判商用、支持自建高速中继</span></a>
+    </div>
+  </section>
+
+  <section class="cta-box">
+    <h2>🚀 获取更多 0 广告免费神器与纯本地离线工具</h2>
+    <p>持续实测真正省钱、无弹窗、不上传隐私的开源与本地效率方案，欢迎收藏并关注更新：</p>
+    <div class="cta-grid">
+      <div class="cta-item">
+        <h3>📺 YouTube 实测短视频频道</h3>
+        <p>60 秒直观演示免费神器安装避坑、参数设置与提效技巧。</p>
+        <a href="https://www.youtube.com/channel/UC8QCqAvwz2f_v2i-WXO131w" target="_blank" rel="noopener">订阅 YouTube 频道 &rarr;</a>
+      </div>
+      <div class="cta-item">
+        <h3>𝕏 X (Twitter) 每日效率速递</h3>
+        <p>第一时间同步新发现的开源平替、离线工具发布与实战笔记。</p>
+        <a href="https://x.com/GDYJYNK" target="_blank" rel="noopener">关注 @GDYJYNK &rarr;</a>
+      </div>
+      <div class="cta-item">
+        <h3>🧰 Offline Pro Tools 免费离线试用台</h3>
+        <p>100% 浏览器本地运行的离线专业工具集（CSV 清洗、闪卡转换、安全扫描），数据绝不离机。</p>
+        <a href="https://aa8601213213.github.io/offline-pro-tools/" target="_blank" rel="noopener">立即免费打开试用 &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="./">返回首页</a> · 开源托管于 <a href="https://github.com/Aa8601213213/free-no-ads-tools-2026" target="_blank" rel="noopener">GitHub (Aa8601213213/free-no-ads-tools-2026)</a> · Updated 2026-12-13
+  </footer>
+</div>
+</body>
+</html>

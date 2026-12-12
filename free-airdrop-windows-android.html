@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Windows 与安卓免费替代 AirDrop：LocalSend + PairDrop 局域网满速互传 | Free AirDrop for Windows &amp; Android</title>
+<meta name="description" content="Windows 电脑和 iPhone/安卓手机怎么像 AirDrop 一样免流量互传原图和大视频？实测开源神器 LocalSend 与免安装网页版 PairDrop，附防火墙放行与实战指南。">
+<meta name="keywords" content="Windows AirDrop 替代,安卓和iPhone互传文件,LocalSend 教程,PairDrop,free AirDrop for Windows and Android,LAN file transfer">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aa8601213213.github.io/free-no-ads-tools-2026/free-airdrop-windows-android.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="2026 Free No-Ads Tools">
+<meta property="og:title" content="2026 Windows 与安卓免费替代 AirDrop：LocalSend + PairDrop 局域网满速互传 | Free AirDrop for Windows &amp; Android">
+<meta property="og:description" content="Windows 电脑和 iPhone/安卓手机怎么像 AirDrop 一样免流量互传原图和大视频？实测开源神器 LocalSend 与免安装网页版 PairDrop，附防火墙放行与实战指南。">
+<meta property="og:url" content="https://aa8601213213.github.io/free-no-ads-tools-2026/free-airdrop-windows-android.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 Windows 与安卓免费替代 AirDrop：LocalSend + PairDrop 局域网满速互传 | Free AirDrop for Windows &amp; Android">
+<meta name="twitter:description" content="Windows 电脑和 iPhone/安卓手机怎么像 AirDrop 一样免流量互传原图和大视频？实测开源神器 LocalSend 与免安装网页版 PairDrop，附防火墙放行与实战指南。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "LocalSend 传文件需要消耗手机流量吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "完全不消耗公网流量。LocalSend 仅通过本地路由器 Wi-Fi 局域网传输，即使拔掉宽带网线只要局域网通畅依然可以满速互传。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "LocalSend 和 PairDrop 应该怎么选？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "自己的主力电脑和手机强烈建议装 LocalSend，支持后台大文件夹和几十 GB 视频稳定传输；临时给同事、打印店电脑传文件不方便装软件时，用浏览器打开 PairDrop 最快。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "LocalSend 传输过程会被局域网其他人窃听吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。LocalSend 在局域网内默认生成动态 TLS/HTTPS 证书对传输流进行端到端加密，并支持开启 PIN 码验证。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "iPhone 传给 Windows 时 HEIC 照片会自动转换吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LocalSend 默认完整保留原始文件与 EXIF 拍摄信息，不会偷偷压缩或抹除时间戳；如需兼容老旧看图软件，可在 Windows 免费安装微软商店 HEIF 扩展或用看图工具查看。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "2026 免费无广告神器清单",
+      "item": "https://aa8601213213.github.io/free-no-ads-tools-2026/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Windows/安卓 AirDrop 平替",
+      "item": "https://aa8601213213.github.io/free-no-ads-tools-2026/free-airdrop-windows-android.html"
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --bg: #0b101b;
+  --surface: #131b2c;
+  --surface2: #19243a;
+  --line: #253452;
+  --txt: #e9effa;
+  --dim: #95a7c4;
+  --mint: #34d399;
+  --blue: #60a5fa;
+  --amber: #fbbf24;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--txt);
+  font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+}
+a { color: var(--mint); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(11,16,27,.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand { font-weight: 700; color: var(--txt); font-size: 14px; }
+.brand span { color: var(--mint); }
+.nav-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+.nav-links a { color: var(--dim); }
+.nav-links a:hover { color: var(--mint); text-decoration: none; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 26px 20px 68px; }
+.crumb { font-size: 13px; color: var(--dim); margin-bottom: 16px; }
+.hero {
+  background: linear-gradient(135deg, rgba(52,211,153,.11), rgba(96,165,250,.08));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 24px;
+  margin-bottom: 22px;
+}
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mint);
+  background: rgba(52,211,153,.14);
+  border: 1px solid rgba(52,211,153,.35);
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+h1 { margin: 0 0 10px; font-size: 27px; line-height: 1.32; }
+.sub { margin: 0 0 18px; color: var(--dim); font-size: 15px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn-primary {
+  display: inline-block;
+  background: var(--mint);
+  color: #062117;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.btn-primary:hover { filter: brightness(1.06); text-decoration: none; }
+.btn-ghost {
+  display: inline-block;
+  background: var(--surface);
+  color: var(--txt);
+  border: 1px solid var(--line);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.btn-ghost:hover { border-color: var(--mint); color: var(--mint); text-decoration: none; }
+.verdict {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--mint);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 26px;
+}
+.verdict-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber);
+  letter-spacing: .04em;
+  margin-bottom: 6px;
+}
+.verdict p { margin: 0; font-size: 14.5px; }
+section.block {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 22px;
+}
+section.block h2 { margin: 0 0 14px; font-size: 20px; line-height: 1.35; }
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+  font-size: 14px;
+}
+th, td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--surface2);
+  color: var(--txt);
+  font-weight: 700;
+}
+td.dim-col { color: var(--blue); font-weight: 600; white-space: nowrap; }
+td.win-col { color: var(--mint); background: rgba(52,211,153,.06); font-weight: 600; }
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.step-card {
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+.step-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mint);
+  letter-spacing: .08em;
+  margin-bottom: 6px;
+}
+.step-card h3 { margin: 0 0 8px; font-size: 15.5px; }
+.step-card p { margin: 0; color: var(--dim); font-size: 13.5px; }
+.tips-list { margin: 0; padding-left: 20px; }
+.tips-list li { margin-bottom: 10px; color: var(--txt); font-size: 14px; }
+.tips-list li:last-child { margin-bottom: 0; }
+.faq-item {
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--txt);
+}
+.faq-item p { margin: 10px 0 0; color: var(--dim); font-size: 14px; }
+.rel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+.rel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  color: var(--txt);
+  transition: border-color .15s ease, transform .15s ease;
+}
+.rel-card:hover { border-color: var(--mint); transform: translateY(-2px); text-decoration: none; }
+.rel-cat { font-size: 11px; color: var(--blue); font-weight: 600; }
+.rel-card strong { font-size: 15px; color: var(--mint); }
+.rel-card span:last-child { font-size: 13px; color: var(--dim); }
+.cta-box {
+  background: linear-gradient(135deg, rgba(96,165,250,.10), rgba(52,211,153,.10));
+  border: 1px solid rgba(52,211,153,.35);
+  border-radius: 16px;
+  padding: 22px;
+}
+.cta-box h2 { margin: 0 0 8px; font-size: 19px; }
+.cta-box > p { margin: 0 0 16px; color: var(--dim); font-size: 14px; }
+.cta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.cta-item {
+  background: rgba(19,27,44,.9);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+}
+.cta-item h3 { margin: 0 0 6px; font-size: 15px; }
+.cta-item p { margin: 0 0 10px; font-size: 13px; color: var(--dim); }
+footer { margin-top: 28px; text-align: center; font-size: 13px; color: var(--dim); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./">← 返回首页 · <span>2026 免费无广告神器清单</span></a>
+    <nav class="nav-links" aria-label="页内导航">
+      <a href="#compare">核心对比表</a>
+      <a href="#steps">实操步骤</a>
+      <a href="#tips">避坑要点</a>
+      <a href="#faq">常见问题</a>
+      <a href="https://aa8601213213.github.io/offline-pro-tools/" target="_blank" rel="noopener">免费离线试用台 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="crumb"><a href="./">首页</a> / 跨平台互传 / Windows/安卓 AirDrop 平替</div>
+
+  <section class="hero">
+    <span class="badge">开源全平台 · 局域网满速 · 不压画质</span>
+    <h1>2026 Windows / 安卓 / iPhone 跨平台 AirDrop 免费平替：LocalSend 与 PairDrop</h1>
+    <p class="sub">告别微信传图被压缩、数据线找不到与 200MB 限制！开源免费的局域网原图原画满速互传，断网也能用。</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://localsend.org/" target="_blank" rel="noopener">前往 LocalSend &amp; PairDrop 官网 &rarr;</a>
+      <a class="btn-ghost" href="./">查看全部 12 款免费神器清单</a>
+    </div>
+  </section>
+
+  <div class="verdict">
+    <div class="verdict-label">⚡ 一句话结论 | TL;DR VERDICT</div>
+    <p>常驻设备首选开源的 LocalSend（Win/macOS/Linux/iOS/Android 全端覆盖，局域网跑满千兆 Wi-Fi）；临时借用别人电脑不想装软件，则直接打开浏览器访问 PairDrop（pairdrop.net）即开即传。</p>
+  </div>
+
+  <section id="compare" class="block">
+    <h2>📊 LocalSend &amp; PairDrop vs Apple AirDrop / 微信文件助手 深度对比</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>对比维度</th><th>LocalSend（装机首选）</th><th>PairDrop（免装网页版）</th><th>微信文件传输助手</th></tr></thead>
+        <tbody><tr><td class="dim-col">跨平台支持</td><td class="win-col">✓ Win / macOS / Linux / iOS / Android</td><td>任意带浏览器的设备（支持 PWA）</td><td>全平台（需登录同一账号）</td></tr><tr><td class="dim-col">文件大小限制</td><td class="win-col">✓ 无上限（实测几十 GB 稳定传输）</td><td>受限于浏览器内存（建议单次 &lt;2GB）</td><td>单文件限 1GB，大视频极慢</td></tr><tr><td class="dim-col">传输速度</td><td class="win-col">✓ 局域网满速（5G Wi-Fi 约 40–90MB/s）</td><td>局域网 WebRTC 直连满速</td><td>绕公网服务器，常被限速且耗流量</td></tr><tr><td class="dim-col">画质与原图</td><td class="win-col">✓ 100% 原文件字节级无损</td><td>100% 原文件无损</td><td>默认压缩图片与视频分辨率</td></tr><tr><td class="dim-col">隐私与联网要求</td><td class="win-col">✓ 纯局域网 HTTPS 加密，断外网可用</td><td>局域网 P2P，也支持公网配对房间</td><td>经由公网服务器中转存储</td></tr><tr><td class="dim-col">费用与广告</td><td class="win-col">✓ 开源 MIT/Apache 免费、0 广告</td><td>开源 GPL 免费、0 广告</td><td>免费但绑定生态且占存储空间</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="steps" class="block">
+    <h2>🛠️ 4 步快速上手实操指南</h2>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">STEP 01</div><h3>确保收发设备处于同一 Wi-Fi / 路由器</h3><p>手机和电脑连入同一个局域网（若路由器开启了「AP 隔离」，需在路由器后台关闭，或改用手机热点直连电脑）。</p></div><div class="step-card"><div class="step-num">STEP 02</div><h3>两端安装 LocalSend（或打开 PairDrop）</h3><p>访问 localsend.org 下载对应系统安装包；若对方设备不方便装 App，双方同时打开浏览器访问 pairdrop.net 即可自动发现彼此。</p></div><div class="step-card"><div class="step-num">STEP 03</div><h3>勾选文件、文件夹或剪贴板文本一键发送</h3><p>在 LocalSend 切换到「发送」，选择照片、视频、整个文件夹或直接粘贴文字，点击下方自动发现的设备昵称，接收端点击「接受」即满速写入。</p></div><div class="step-card"><div class="step-num">STEP 04</div><h3>高频用户开启「快速保存」</h3><p>在自己常用的两台设备里，可临时打开「快速保存（仅限收藏设备）」，之后传图连确认弹窗都不用点，体验几乎等同原生 AirDrop。</p></div>
+    </div>
+  </section>
+
+  <section id="tips" class="block">
+    <h2>💡 实测进阶技巧与避坑要点</h2>
+    <ul class="tips-list">
+      <li>如果 Windows 搜不到手机，90% 是 Windows 防火墙拦截了 53317 端口：将当前 Wi-Fi 网络配置从「公用网络」改为「专用网络」，并允许 LocalSend 通过防火墙即可秒连。</li><li>传上百张照片或大工程文件夹时，LocalSend 直接支持选文件夹并保留目录结构，远比微信逐张勾选高效。</li><li>在公司内网存在设备隔离时，可在 PairDrop 点击右上角「加入临时公开房间」，输入 6 位配对码即可穿透互传。</li>
+    </ul>
+  </section>
+
+  <section id="faq" class="block">
+    <h2>❓ 常见问题解答（FAQ）</h2>
+    <details class="faq-item" open><summary>LocalSend 传文件需要消耗手机流量吗？</summary><p>完全不消耗公网流量。LocalSend 仅通过本地路由器 Wi-Fi 局域网传输，即使拔掉宽带网线只要局域网通畅依然可以满速互传。</p></details><details class="faq-item"><summary>LocalSend 和 PairDrop 应该怎么选？</summary><p>自己的主力电脑和手机强烈建议装 LocalSend，支持后台大文件夹和几十 GB 视频稳定传输；临时给同事、打印店电脑传文件不方便装软件时，用浏览器打开 PairDrop 最快。</p></details><details class="faq-item"><summary>LocalSend 传输过程会被局域网其他人窃听吗？</summary><p>不会。LocalSend 在局域网内默认生成动态 TLS/HTTPS 证书对传输流进行端到端加密，并支持开启 PIN 码验证。</p></details><details class="faq-item"><summary>iPhone 传给 Windows 时 HEIC 照片会自动转换吗？</summary><p>LocalSend 默认完整保留原始文件与 EXIF 拍摄信息，不会偷偷压缩或抹除时间戳；如需兼容老旧看图软件，可在 Windows 免费安装微软商店 HEIF 扩展或用看图工具查看。</p></details>
+  </section>
+
+  <section class="block">
+    <h2>🔗 更多高性价比免费平替对比</h2>
+    <div class="rel-grid">
+      <a class="rel-card" href="./free-wetransfer-10gb-alternative.html"><span class="rel-cat">文件传输</span><strong>WeTransfer / 限速网盘平替</strong><span>Wormhole：免注册 10GB 加密传输、边传边下与 24h 自动销毁</span></a><a class="rel-card" href="./free-teamviewer-alternative-rustdesk.html"><span class="rel-cat">远程控制</span><strong>TeamViewer / 向日葵平替</strong><span>RustDesk：Rust 开源远控、不误判商用、支持自建高速中继</span></a><a class="rel-card" href="./free-video-compressor-handbrake.html"><span class="rel-cat">影音压缩</span><strong>付费视频压缩/转换平替</strong><span>HandBrake：开源零水印、肉眼无损直降 70% 体积与批量队列</span></a>
+    </div>
+  </section>
+
+  <section class="cta-box">
+    <h2>🚀 获取更多 0 广告免费神器与纯本地离线工具</h2>
+    <p>持续实测真正省钱、无弹窗、不上传隐私的开源与本地效率方案，欢迎收藏并关注更新：</p>
+    <div class="cta-grid">
+      <div class="cta-item">
+        <h3>📺 YouTube 实测短视频频道</h3>
+        <p>60 秒直观演示免费神器安装避坑、参数设置与提效技巧。</p>
+        <a href="https://www.youtube.com/channel/UC8QCqAvwz2f_v2i-WXO131w" target="_blank" rel="noopener">订阅 YouTube 频道 &rarr;</a>
+      </div>
+      <div class="cta-item">
+        <h3>𝕏 X (Twitter) 每日效率速递</h3>
+        <p>第一时间同步新发现的开源平替、离线工具发布与实战笔记。</p>
+        <a href="https://x.com/GDYJYNK" target="_blank" rel="noopener">关注 @GDYJYNK &rarr;</a>
+      </div>
+      <div class="cta-item">
+        <h3>🧰 Offline Pro Tools 免费离线试用台</h3>
+        <p>100% 浏览器本地运行的离线专业工具集（CSV 清洗、闪卡转换、安全扫描），数据绝不离机。</p>
+        <a href="https://aa8601213213.github.io/offline-pro-tools/" target="_blank" rel="noopener">立即免费打开试用 &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="./">返回首页</a> · 开源托管于 <a href="https://github.com/Aa8601213213/free-no-ads-tools-2026" target="_blank" rel="noopener">GitHub (Aa8601213213/free-no-ads-tools-2026)</a> · Updated 2026-12-13
+  </footer>
+</div>
+</body>
+</html>
