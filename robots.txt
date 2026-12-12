@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aa8601213213.github.io/free-no-ads-tools-2026/sitemap.xml
