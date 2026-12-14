@@ -1,3 +1,13 @@
+## 🔥 新增自研纯本地零联网油猴脚本 4 件套（GreasyFork 官方直装）
+
+- **[AI 对话纯净清洗导 Word Pro (22站支持，去 DeepSeek `<think>` + 右侧大纲 + 带目录 Word)](https://greasyfork.org/zh-CN/scripts/610676)**
+- **[全网文章纯净打印与防裂图导 Word Pro (微信公众号/知乎/CSDN 防盗链图片转 Base64 永久不裂图)](https://greasyfork.org/zh-CN/scripts/610803)**
+- **[万能网页表格提取转 Excel/CSV Pro (防中文乱码 + 18位单号防变 `1.23E+17` + 跨页合并)](https://greasyfork.org/zh-CN/scripts/610804)**
+- **[YouTube / B站双语字幕学习与合并长段助手 Pro (碎字幕合自然段喂 AI + 导 Anki 闪卡)](https://greasyfork.org/zh-CN/scripts/610811)**
+- 图文对比详解仓：[Aa8601213213/deepseek-wechat-clean-word-exporter](https://github.com/Aa8601213213/deepseek-wechat-clean-word-exporter)
+
+---
+
 # 2026 告别收费与广告：12 个永久免费纯净神器清单 | Best Free Open-Source Alternatives
 
 [![GitHub Pages](https://img.shields.io/badge/Live%20Web%20List-GitHub%20Pages-34d399?style=flat-square)](https://aa8601213213.github.io/free-no-ads-tools-2026/)
